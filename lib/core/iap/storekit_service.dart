@@ -1,36 +1,94 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../preferences/preferences_service.dart';
+
+enum StorePurchaseStatus {
+  purchased,
+  pending,
+  cancelled,
+  unverified,
+  failed,
+}
+
+class StoreProductInfo {
+  const StoreProductInfo({
+    required this.id,
+    required this.displayName,
+    required this.description,
+    required this.displayPrice,
+  });
+
+  factory StoreProductInfo.fromMap(Map<Object?, Object?> map) {
+    return StoreProductInfo(
+      id: (map['id'] as String?) ?? '',
+      displayName: (map['displayName'] as String?) ?? '',
+      description: (map['description'] as String?) ?? '',
+      displayPrice: (map['displayPrice'] as String?) ?? '',
+    );
+  }
+
+  final String id;
+  final String displayName;
+  final String description;
+  final String displayPrice;
+}
+
 class StoreKitService {
-  StoreKitService({MethodChannel? channel})
-      : _channel = channel ?? const MethodChannel('com.app.storekit2/methods');
+  StoreKitService({
+    MethodChannel? channel,
+    PreferencesService? preferences,
+  })  : _channel = channel ?? const MethodChannel('com.app.storekit2/methods'),
+        _preferences = preferences;
 
   final MethodChannel _channel;
+  final PreferencesService? _preferences;
 
-  Future<List<Map<String, dynamic>>> fetchProducts(List<String> ids) async {
+  Future<List<StoreProductInfo>> fetchProducts(List<String> ids) async {
     final result = await _channel.invokeListMethod<Map<Object?, Object?>>(
       'fetchProducts',
       {'productIds': ids},
     );
-    return (result ?? const [])
-        .map((e) => e.map((k, v) => MapEntry(k.toString(), v)))
-        .toList();
+    return (result ?? const []).map(StoreProductInfo.fromMap).toList();
   }
 
-  Future<bool> purchase(String productId) async {
-    final ok = await _channel.invokeMethod<bool>(
+  Future<StorePurchaseStatus> purchase(String productId) async {
+    final status = await _channel.invokeMethod<String>(
       'purchase',
       {'productId': productId},
     );
-    return ok ?? false;
+    final parsed = switch (status) {
+      'purchased' => StorePurchaseStatus.purchased,
+      'pending' => StorePurchaseStatus.pending,
+      'cancelled' => StorePurchaseStatus.cancelled,
+      'unverified' => StorePurchaseStatus.unverified,
+      _ => StorePurchaseStatus.failed,
+    };
+    if (parsed == StorePurchaseStatus.purchased) {
+      await _preferences?.setCachedProEntitlement(true);
+    }
+    return parsed;
+  }
+
+  Future<List<String>> getActiveEntitlements() async {
+    final result =
+        await _channel.invokeListMethod<String>('getActiveEntitlements');
+    final ids = result ?? const [];
+    await _preferences?.setCachedProEntitlement(ids.isNotEmpty);
+    return ids;
   }
 
   Future<List<String>> restorePurchases() async {
     final result =
         await _channel.invokeListMethod<String>('restorePurchases');
-    return result ?? const [];
+    final ids = result ?? const [];
+    await _preferences?.setCachedProEntitlement(ids.isNotEmpty);
+    return ids;
   }
 }
 
-final storeKitServiceProvider =
-    Provider<StoreKitService>((ref) => StoreKitService());
+final storeKitServiceProvider = Provider<StoreKitService>((ref) {
+  return StoreKitService(
+    preferences: ref.watch(preferencesServiceProvider),
+  );
+});

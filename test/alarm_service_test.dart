@@ -52,4 +52,50 @@ void main() {
     expect(caps.supportsAlarmKit, isFalse);
     expect(caps.iosVersion, '18.2');
   });
+
+  test('scheduleAlarm, scheduleCountdown, getScheduledAlarms, and cancelAllAlarms forward expected arguments', () async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      if (call.method == 'scheduleAlarm' || call.method == 'scheduleCountdown') {
+        return (call.arguments as Map)['id'];
+      }
+      if (call.method == 'getScheduledAlarms') {
+        return [
+          {'id': 'a1', 'identifier': 'a1', 'title': 'Wake Up'},
+        ];
+      }
+      return null;
+    });
+
+    final service = AlarmService(channel: channel);
+    final alarmId = await service.scheduleAlarm(
+      id: 'a1',
+      title: 'Wake Up',
+      hour: 7,
+      minute: 30,
+      weekdays: const [2, 4, 6],
+    );
+    expect(alarmId, 'a1');
+
+    final countdownId = await service.scheduleCountdown(
+      id: 'c1',
+      title: 'Focus',
+      durationSeconds: 300,
+    );
+    expect(countdownId, 'c1');
+
+    final scheduled = await service.getScheduledAlarms();
+    expect(scheduled, hasLength(1));
+    expect(scheduled.first['title'], 'Wake Up');
+
+    await service.cancelAllAlarms();
+    expect(calls.map((c) => c.method), [
+      'scheduleAlarm',
+      'scheduleCountdown',
+      'getScheduledAlarms',
+      'cancelAllAlarms',
+    ]);
+  });
 }

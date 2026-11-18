@@ -6,10 +6,24 @@ import StoreKit
 final class StoreKit2Bridge: NSObject {
     static let channelName = "com.app.storekit2/methods"
 
+    private static let shared = StoreKit2Bridge()
+    private var updatesTask: Task<Void, Never>?
+
     static func register(with messenger: FlutterBinaryMessenger) {
         let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
-        let instance = StoreKit2Bridge()
-        channel.setMethodCallHandler(instance.handle)
+        shared.startTransactionUpdatesListener()
+        channel.setMethodCallHandler(shared.handle)
+    }
+
+    private func startTransactionUpdatesListener() {
+        guard updatesTask == nil else { return }
+        updatesTask = Task.detached(priority: .background) {
+            for await verification in Transaction.updates {
+                if case .verified(let transaction) = verification {
+                    await transaction.finish()
+                }
+            }
+        }
     }
 
     private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -48,7 +62,7 @@ final class StoreKit2Bridge: NSObject {
             Task {
                 do {
                     guard let product = try await Product.products(for: [productId]).first else {
-                        await MainActor.run { result(false) }
+                        await MainActor.run { result("failed") }
                         return
                     }
                     let purchaseResult = try await product.purchase()
@@ -57,18 +71,33 @@ final class StoreKit2Bridge: NSObject {
                         switch verification {
                         case .verified(let transaction):
                             await transaction.finish()
-                            await MainActor.run { result(true) }
+                            await MainActor.run { result("purchased") }
                         case .unverified:
-                            await MainActor.run { result(false) }
+                            await MainActor.run { result("unverified") }
                         }
-                    default:
-                        await MainActor.run { result(false) }
+                    case .pending:
+                        await MainActor.run { result("pending") }
+                    case .userCancelled:
+                        await MainActor.run { result("cancelled") }
+                    @unknown default:
+                        await MainActor.run { result("failed") }
                     }
                 } catch {
                     await MainActor.run {
                         result(FlutterError(code: "STOREKIT_PURCHASE_ERROR", message: error.localizedDescription, details: nil))
                     }
                 }
+            }
+
+        case "getActiveEntitlements":
+            Task {
+                var activeIds: [String] = []
+                for await entitlement in Transaction.currentEntitlements {
+                    if case .verified(let transaction) = entitlement {
+                        activeIds.append(transaction.productID)
+                    }
+                }
+                await MainActor.run { result(activeIds) }
             }
 
         case "restorePurchases":

@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/home/presentation/home_screen.dart';
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
@@ -9,14 +11,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         pageBuilder: (context, state) => const CupertinoPage<void>(
-          child: CupertinoPageScaffold(
-            navigationBar: CupertinoNavigationBar(
-              middle: Text('Starter'),
-            ),
-            child: Center(
-              child: CupertinoActivityIndicator(),
-            ),
-          ),
+          child: HomeScreen(),
         ),
       ),
     ],

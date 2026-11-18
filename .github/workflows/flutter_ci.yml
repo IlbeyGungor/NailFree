@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate ARB Localization Parity (en, de, es, fr, tr)
+      - name: Validate ARB & iOS InfoPlist Localization Parity (en, de, es, fr, tr)
         run: python3 scripts/check_l10n.py
 
       - name: Setup Flutter
@@ -26,6 +26,9 @@ jobs:
 
       - name: Generate localizations
         run: flutter gen-l10n
+
+      - name: Generate Drift code
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Format check
         run: dart format --output=none --set-exit-if-changed lib test
