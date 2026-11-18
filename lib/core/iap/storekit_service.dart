@@ -79,8 +79,7 @@ class StoreKitService {
   }
 
   Future<List<String>> restorePurchases() async {
-    final result =
-        await _channel.invokeListMethod<String>('restorePurchases');
+    final result = await _channel.invokeListMethod<String>('restorePurchases');
     final ids = result ?? const [];
     await _preferences?.setCachedProEntitlement(ids.isNotEmpty);
     return ids;

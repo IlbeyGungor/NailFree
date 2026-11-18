@@ -8,6 +8,10 @@ doc/api/
 .flutter-plugins
 .flutter-plugins-dependencies
 
+# Generated Dart files (created via flutter gen-l10n & build_runner)
+lib/l10n/app_localizations*.dart
+**/*.g.dart
+
 # iOS / Xcode
 ios/Pods/
 ios/.symlinks/

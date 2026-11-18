@@ -53,12 +53,15 @@ void main() {
     expect(caps.iosVersion, '18.2');
   });
 
-  test('scheduleAlarm, scheduleCountdown, getScheduledAlarms, and cancelAllAlarms forward expected arguments', () async {
+  test(
+      'scheduleAlarm, scheduleCountdown, getScheduledAlarms, and cancelAllAlarms forward expected arguments',
+      () async {
     final calls = <MethodCall>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
-      if (call.method == 'scheduleAlarm' || call.method == 'scheduleCountdown') {
+      if (call.method == 'scheduleAlarm' ||
+          call.method == 'scheduleCountdown') {
         return (call.arguments as Map)['id'];
       }
       if (call.method == 'getScheduledAlarms') {

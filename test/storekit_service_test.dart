@@ -14,7 +14,8 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
-  test('purchase handles purchased, pending, cancelled and caches entitlement', () async {
+  test('purchase handles purchased, pending, cancelled and caches entitlement',
+      () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = PreferencesService(await SharedPreferences.getInstance());
     final service = StoreKitService(channel: channel, preferences: prefs);
@@ -39,7 +40,8 @@ void main() {
     expect(await service.purchase('other_id'), StorePurchaseStatus.cancelled);
     expect(prefs.cachedProEntitlement, isFalse);
 
-    expect(await service.purchase('pro_lifetime'), StorePurchaseStatus.purchased);
+    expect(
+        await service.purchase('pro_lifetime'), StorePurchaseStatus.purchased);
     expect(prefs.cachedProEntitlement, isTrue);
 
     final active = await service.getActiveEntitlements();

@@ -6,7 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('PreferencesService persists locale, brightness, and pro entitlement', () async {
+  test('PreferencesService persists locale, brightness, and pro entitlement',
+      () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = PreferencesService(await SharedPreferences.getInstance());
 

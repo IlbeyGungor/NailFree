@@ -8,6 +8,13 @@ analyzer:
   errors:
     missing_required_param: error
     missing_return: error
+    # Flutter 3.47+ deprecates flutter/cupertino.dart & GlobalMaterialLocalizations
+    # (even inside gen-l10n output), while older Mac SDKs lack cupertino_ui.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - ios/**
+    - "**/*.g.dart"
 
 linter:
   rules:
