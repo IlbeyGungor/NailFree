@@ -1,0 +1,10 @@
+{
+  "@@locale": "es",
+  "appTitle": "iOS Starter",
+  "homeTab": "Inicio",
+  "settingsTab": "Ajustes",
+  "alarmKitReady": "iOS 26 AlarmKit Activo",
+  "alarmKitFallback": "Modo de notificación estándar (iOS 17–25)",
+  "restorePurchases": "Restaurar compras",
+  "alarmCount": "{count, plural, =0{Sin alarmas} =1{1 alarma} other{{count} alarmas}}"
+}

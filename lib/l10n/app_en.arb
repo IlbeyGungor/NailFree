@@ -1,0 +1,36 @@
+{
+  "@@locale": "en",
+  "appTitle": "iOS Starter",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "homeTab": "Home",
+  "@homeTab": {
+    "description": "Home tab label"
+  },
+  "settingsTab": "Settings",
+  "@settingsTab": {
+    "description": "Settings tab label"
+  },
+  "alarmKitReady": "iOS 26 AlarmKit Active",
+  "@alarmKitReady": {
+    "description": "Badge shown when running on iOS 26+ with AlarmKit"
+  },
+  "alarmKitFallback": "Standard Notification Mode (iOS 17–25)",
+  "@alarmKitFallback": {
+    "description": "Badge shown when falling back to UNUserNotificationCenter"
+  },
+  "restorePurchases": "Restore Purchases",
+  "@restorePurchases": {
+    "description": "Button label to restore StoreKit 2 purchases"
+  },
+  "alarmCount": "{count, plural, =0{No alarms} =1{1 alarm} other{{count} alarms}}",
+  "@alarmCount": {
+    "description": "Pluralized alarm count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

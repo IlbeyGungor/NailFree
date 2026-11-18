@@ -1,0 +1,10 @@
+{
+  "@@locale": "tr",
+  "appTitle": "iOS Starter",
+  "homeTab": "Ana Sayfa",
+  "settingsTab": "Ayarlar",
+  "alarmKitReady": "iOS 26 AlarmKit Aktif",
+  "alarmKitFallback": "Standart Bildirim Modu (iOS 17–25)",
+  "restorePurchases": "Satın Alımları Geri Yükle",
+  "alarmCount": "{count, plural, =0{Alarm yok} =1{1 alarm} other{{count} alarm}}"
+}
