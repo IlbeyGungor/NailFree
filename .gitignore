@@ -33,3 +33,4 @@ ios/Runner.xcodeproj/project.xcworkspace/xcuserdata/
 .idea/
 .vscode/
 *.iml
+.antigravity/drive_doc.json
