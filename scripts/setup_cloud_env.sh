@@ -28,3 +28,6 @@ flutter pub get
 flutter gen-l10n
 dart run build_runner build
 python3 scripts/check_l10n.py
+if [ -f "scripts/gen_repo_map.py" ]; then
+  python3 scripts/gen_repo_map.py
+fi
