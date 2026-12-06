@@ -229,6 +229,13 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
       _StoreMessage.restoredNone => l10n.paywallRestoredNone,
       null => null,
     };
+    final canRetry = _hasStore &&
+        _configured.isNotEmpty &&
+        _products.isEmpty &&
+        !_checking &&
+        !_busy &&
+        (_message == _StoreMessage.unavailable ||
+            _message == _StoreMessage.error);
     return CupertinoPageScaffold(
       navigationBar: const CupertinoNavigationBar(
         leading: NailFreeLogo.wordmark(),
@@ -260,6 +267,15 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                   const SizedBox(height: 18),
                   preview,
                 ],
+                if (widget.onPreview case final onPreview?)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      onPressed: onPreview,
+                      child: Text(l10n.previewPlan),
+                    ),
+                  ),
                 const SizedBox(height: 24),
                 for (final product in _products)
                   Padding(
@@ -294,49 +310,74 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                     child: CupertinoActivityIndicator(),
                   ),
                 if (message != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: Semantics(liveRegion: true, child: Text(message)),
-                  ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  children: [
-                    if (_hasStore) ...[
-                      CupertinoButton(
-                        onPressed: _busy ? null : _restore,
-                        child: Text(l10n.restorePurchases),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: CupertinoDynamicColor.resolve(
+                        CupertinoColors.secondarySystemGroupedBackground,
+                        context,
                       ),
-                      CupertinoButton(
-                        onPressed: _busy
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(liveRegion: true, child: Text(message)),
+                          if (canRetry)
+                            CupertinoButton(
+                              padding: EdgeInsets.zero,
+                              onPressed: _prepare,
+                              child: Text(l10n.paywallRetry),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 24),
+                if (_hasStore) ...[
+                  CupertinoListSection.insetGrouped(
+                    margin: EdgeInsets.zero,
+                    backgroundColor: CupertinoColors.transparent,
+                    children: [
+                      CupertinoListTile(
+                        title: Text(l10n.restorePurchases),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: _busy ? null : _restore,
+                      ),
+                      CupertinoListTile(
+                        title: Text(l10n.paywallManage),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: _busy
                             ? null
                             : () => _perform(_store.manageSubscriptions),
-                        child: Text(l10n.paywallManage),
-                      ),
-                      CupertinoButton(
-                        onPressed: _busy
-                            ? null
-                            : () => _perform(_store.openStandardTerms),
-                        child: Text(l10n.paywallTerms),
                       ),
                     ],
-                    if (_hasStore && _products.isEmpty && !_checking)
-                      CupertinoButton(
-                        onPressed: _busy ? null : _prepare,
-                        child: Text(l10n.paywallRetry),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                CupertinoListSection.insetGrouped(
+                  margin: EdgeInsets.zero,
+                  backgroundColor: CupertinoColors.transparent,
+                  children: [
+                    if (_hasStore)
+                      CupertinoListTile(
+                        title: Text(l10n.paywallTerms),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: _busy
+                            ? null
+                            : () => _perform(_store.openStandardTerms),
                       ),
-                    CupertinoButton(
-                      onPressed: widget.onPrivacy,
-                      child: Text(l10n.paywallPrivacy),
+                    CupertinoListTile(
+                      title: Text(l10n.paywallPrivacy),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: widget.onPrivacy,
                     ),
-                    CupertinoButton(
-                      onPressed: widget.onSafety,
-                      child: Text(l10n.paywallSafety),
+                    CupertinoListTile(
+                      title: Text(l10n.paywallSafety),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: widget.onSafety,
                     ),
-                    if (widget.onPreview case final onPreview?)
-                      CupertinoButton(
-                        onPressed: onPreview,
-                        child: Text(l10n.paywallPreview),
-                      ),
                   ],
                 ),
               ],

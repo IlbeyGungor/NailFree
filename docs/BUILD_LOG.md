@@ -26,6 +26,7 @@
 | Photo and sharing | 2026-12-05 | Added protected local images, comparison and timed exports, photo-free milestone cards, shareable challenge and support text. | `docs/PHOTO_PROCESSING.md`, `lib/features/photos/`, `lib/features/growth/` |
 | Verification | 2026-12-05 | Full verification passed on Flutter 3.50.2 and Dart 3.14.2. Captured four onboarding views and a growth-slider recording. Native device verification remains pending. | `docs/qa/`, `docs/REPO_MAP.md` |
 | Brand integration | 2026-12-06 | Derived transparent light and dark assets from the user’s shield and wordmark references. Applied them to onboarding, the paywall and the dashboard. Updated the iOS launch mark and all launcher icons. | `assets/brand/`, `lib/app/nailfree_logo.dart`, `ios/Runner/Assets.xcassets/`, `android/app/src/main/res/` |
+| Paywall layout | 2026-12-07 | Grouped subscription actions and legal links into separate rows. Moved retry into the product-loading message and plan preview next to the personalized plan. | `lib/features/paywall/nailfree_paywall.dart` |
 
 ## 4. Native iOS Changes (AlarmKit / StoreKit 2 / Info.plist)
 - `ios/Runner/AlarmKitBridge.swift` — `com.app.alarmkit/methods` & `events` with `#if canImport(AlarmKit)` (`@available(iOS 26.0, *)`) and `UNUserNotificationCenter` fallback (including weekday repeats & countdowns).
