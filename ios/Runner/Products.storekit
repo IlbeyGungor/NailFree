@@ -4,16 +4,18 @@
   "products": [],
   "settings": {
     "_failTransactionsEnabled": false,
-    "_storeKitErrors": []
+    "_storeKitErrors": [],
+    "_locale": "en_US",
+    "_storefront": "USA"
   },
   "subscriptionGroups": [
     {
-      "id": "220001",
+      "id": "A78FEE01-2055-4A4E-8DE7-A38D364EDBA0",
       "localizations": [
         {
-          "name": "NailFree Premium",
           "locale": "en_US",
-          "description": "Access to the NailFree program"
+          "description": "Access to the NailFree program",
+          "displayName": "NailFree Premium"
         }
       ],
       "name": "NailFree Premium",
@@ -24,7 +26,7 @@
           "displayPrice": "4.99",
           "familyShareable": false,
           "groupNumber": 1,
-          "internalID": "220002",
+          "internalID": "BFBA107C-A195-4119-8258-F64473260333",
           "introductoryOffer": null,
           "localizations": [
             {
@@ -36,7 +38,7 @@
           "productID": "local.nailfree.monthly",
           "recurringSubscriptionPeriod": "P1M",
           "referenceName": "NailFree Monthly",
-          "subscriptionGroupID": "220001",
+          "subscriptionGroupID": "A78FEE01-2055-4A4E-8DE7-A38D364EDBA0",
           "type": "RecurringSubscription",
           "winBackOffers": []
         },
@@ -46,7 +48,7 @@
           "displayPrice": "29.99",
           "familyShareable": false,
           "groupNumber": 1,
-          "internalID": "220003",
+          "internalID": "BFBA107C-A195-4119-8258-F64473260334",
           "introductoryOffer": null,
           "localizations": [
             {
@@ -58,7 +60,7 @@
           "productID": "local.nailfree.yearly",
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "NailFree Yearly",
-          "subscriptionGroupID": "220001",
+          "subscriptionGroupID": "A78FEE01-2055-4A4E-8DE7-A38D364EDBA0",
           "type": "RecurringSubscription",
           "winBackOffers": []
         }

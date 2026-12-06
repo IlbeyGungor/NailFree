@@ -158,18 +158,43 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
     await _refresh();
     if (!mounted || _entitled) return;
     await _perform(() async {
-      final products = _hasStore && _configured.isNotEmpty
-          ? await _store.fetchProducts(_configured.toList())
-          : const <StoreProductInfo>[];
+      final products = await _loadProducts();
       if (!mounted) return;
       final eligible = products.where(_correctProduct).toList()
         ..sort((a, b) =>
             _candidates.indexOf(a.id).compareTo(_candidates.indexOf(b.id)));
+      if (kDebugMode && _hasStore) {
+        final received = products.map(
+          (product) => '${product.id} (${product.productType}, '
+              '${product.periodValue} ${product.periodUnit})',
+        );
+        debugPrint('[NailFree StoreKit] Requested: $_configured. '
+            'StoreKit returned: ${received.toList()}. '
+            'Accepted: ${eligible.map((product) => product.id).toList()}.');
+      }
       setState(() {
         _products = eligible;
         _message = eligible.isEmpty ? _StoreMessage.unavailable : null;
       });
     });
+  }
+
+  Future<List<StoreProductInfo>> _loadProducts() async {
+    if (!_hasStore || _configured.isEmpty) return const [];
+    try {
+      return await _store.fetchProducts(_configured.toList());
+    } on PlatformException catch (error) {
+      if (kDebugMode) {
+        debugPrint('[NailFree StoreKit] Fetch failed: ${error.code} '
+            '${error.message}');
+      }
+      rethrow;
+    } on MissingPluginException {
+      if (kDebugMode) {
+        debugPrint('[NailFree StoreKit] Native channel unavailable.');
+      }
+      rethrow;
+    }
   }
 
   Future<void> _perform(Future<void> Function() action) async {
