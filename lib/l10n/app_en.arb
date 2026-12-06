@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "iOS Starter",
+  "appTitle": "NailFree",
   "@appTitle": {
     "description": "Application title"
   },
@@ -32,5 +32,1587 @@
         "type": "int"
       }
     }
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "settings"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "language"
+  },
+  "system": "System",
+  "@system": {
+    "description": "system"
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "appearance"
+  },
+  "lightTheme": "Light",
+  "@lightTheme": {
+    "description": "lightTheme"
+  },
+  "darkTheme": "3 AM OLED Dark",
+  "@darkTheme": {
+    "description": "darkTheme"
+  },
+  "safety": "Care and safety",
+  "@safety": {
+    "description": "safety"
+  },
+  "safetyText": "NailFree offers education and self-monitoring for adults. For significant pain, recurrent bleeding, swelling, signs of infection, substantial nail damage or persistent distress, seek help from a qualified healthcare professional.",
+  "@safetyText": {
+    "description": "safetyText"
+  },
+  "privacy": "Privacy and data",
+  "@privacy": {
+    "description": "privacy"
+  },
+  "privacyText": "Your records are saved on this device. Progress photos are excluded from device backups and leave the app only when you choose to share or export them.",
+  "@privacyText": {
+    "description": "privacyText"
+  },
+  "deleteData": "Delete all NailFree data",
+  "@deleteData": {
+    "description": "deleteData"
+  },
+  "deleteDetail": "This deletes your plan, tracking history and private photos from this device. Your App Store subscription is managed separately.",
+  "@deleteDetail": {
+    "description": "deleteDetail"
+  },
+  "cancelAction": "Cancel",
+  "@cancelAction": {
+    "description": "cancelAction"
+  },
+  "closeAction": "Close",
+  "@closeAction": {
+    "description": "closeAction"
+  },
+  "retryError": "Could not complete the action. Please try again.",
+  "@retryError": {
+    "description": "retryError"
+  },
+  "dailyReminder": "Daily reminder",
+  "@dailyReminder": {
+    "description": "dailyReminder"
+  },
+  "reminderText": "Take a moment for yourself.",
+  "@reminderText": {
+    "description": "reminderText"
+  },
+  "saveAction": "Save",
+  "@saveAction": {
+    "description": "saveAction"
+  },
+  "shareChallenge": "Share a seven-day challenge",
+  "@shareChallenge": {
+    "description": "shareChallenge"
+  },
+  "challengeGuide": "For seven days, notice one moment when your hand moves toward your mouth. Try a comfortable alternative, such as resting your hand on your lap. At the end of the week, keep what helped.",
+  "@challengeGuide": {
+    "description": "challengeGuide"
+  },
+  "shareSupport": "Share a support guide",
+  "@shareSupport": {
+    "description": "shareSupport"
+  },
+  "supportGuide": "Ask how you can help. Encourage practice if invited, respect privacy, and let the person decide what they want to share. Avoid monitoring or pointing out setbacks.",
+  "@supportGuide": {
+    "description": "supportGuide"
+  },
+  "shareAction": "Share",
+  "@shareAction": {
+    "description": "shareAction"
+  },
+  "exportData": "Export my tracking data",
+  "@exportData": {
+    "description": "exportData"
+  },
+  "previewPlan": "Review my plan",
+  "@previewPlan": {
+    "description": "previewPlan"
+  },
+  "paywallTitle": "Your personalized NailFree journey is ready.",
+  "@paywallTitle": {
+    "description": "NailFree paywall: Title"
+  },
+  "paywallBenefits": "Unlock your daily plan, Urge SOS, private photo comparisons, the hand map, challenges, and insights.",
+  "@paywallBenefits": {
+    "description": "NailFree paywall: Benefits"
+  },
+  "paywallMonthly": "{price} per month",
+  "@paywallMonthly": {
+    "description": "NailFree paywall: Monthly",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallYearly": "{price} per year",
+  "@paywallYearly": {
+    "description": "NailFree paywall: Yearly",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallLifetime": "One-time purchase · {price}",
+  "@paywallLifetime": {
+    "description": "NailFree paywall: Lifetime",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallBilling": "Apple charges your account when you confirm. Subscriptions renew at the displayed cadence unless you cancel at least 24 hours before the current period ends. Manage or cancel in your Apple account settings.",
+  "@paywallBilling": {
+    "description": "NailFree paywall: Billing"
+  },
+  "paywallUnavailable": "Purchase options are unavailable right now.",
+  "@paywallUnavailable": {
+    "description": "NailFree paywall: Unavailable"
+  },
+  "paywallError": "The App Store could not complete this action. Please try again.",
+  "@paywallError": {
+    "description": "NailFree paywall: Error"
+  },
+  "paywallPending": "Apple is still processing the purchase. Access updates when verification completes.",
+  "@paywallPending": {
+    "description": "NailFree paywall: Pending"
+  },
+  "paywallRestoredNone": "Apple found no active NailFree purchase for this account.",
+  "@paywallRestoredNone": {
+    "description": "NailFree paywall: RestoredNone"
+  },
+  "paywallManage": "Manage subscriptions",
+  "@paywallManage": {
+    "description": "NailFree paywall: Manage"
+  },
+  "paywallTerms": "Terms of use",
+  "@paywallTerms": {
+    "description": "NailFree paywall: Terms"
+  },
+  "paywallRetry": "Try again",
+  "@paywallRetry": {
+    "description": "NailFree paywall: Retry"
+  },
+  "paywallPrivacy": "Privacy",
+  "@paywallPrivacy": {
+    "description": "NailFree paywall: Privacy"
+  },
+  "paywallSafety": "Care and safety",
+  "@paywallSafety": {
+    "description": "NailFree paywall: Safety"
+  },
+  "paywallPreview": "Practice preview",
+  "@paywallPreview": {
+    "description": "NailFree paywall: Preview"
+  },
+  "journeyDashboard": "Today",
+  "@journeyDashboard": {
+    "description": "NailFree journey copy: Today"
+  },
+  "journeyProgress": "Progress",
+  "@journeyProgress": {
+    "description": "NailFree journey copy: Progress"
+  },
+  "journeyTools": "Tools",
+  "@journeyTools": {
+    "description": "NailFree journey copy: Tools"
+  },
+  "journeyTitle": "Your NailFree journey",
+  "@journeyTitle": {
+    "description": "NailFree journey copy: Your NailFree journey"
+  },
+  "journeySubtitle": "Small steps. Healthier habits.",
+  "@journeySubtitle": {
+    "description": "NailFree journey copy: Small steps. Healthier habits."
+  },
+  "journeySos": "Urge SOS",
+  "@journeySos": {
+    "description": "NailFree journey copy: Urge SOS"
+  },
+  "journeySosHint": "Take a moment to practice an alternative.",
+  "@journeySosHint": {
+    "description": "NailFree journey copy: Take a moment to practice an alternative."
+  },
+  "journeyActivity": "Today’s practice",
+  "@journeyActivity": {
+    "description": "NailFree journey copy: Today’s practice"
+  },
+  "journeyCheckIn": "Daily check-in",
+  "@journeyCheckIn": {
+    "description": "NailFree journey copy: Daily check-in"
+  },
+  "journeyBiteFree": "I did not bite today",
+  "@journeyBiteFree": {
+    "description": "NailFree journey copy: I did not bite today"
+  },
+  "journeyNoticed": "I noticed an urge",
+  "@journeyNoticed": {
+    "description": "NailFree journey copy: I noticed an urge"
+  },
+  "journeyPracticed": "I practiced an alternative response",
+  "@journeyPracticed": {
+    "description": "NailFree journey copy: I practiced an alternative response"
+  },
+  "journeyBit": "I bit my nails",
+  "@journeyBit": {
+    "description": "NailFree journey copy: I bit my nails"
+  },
+  "journeyUncertain": "I am not sure",
+  "@journeyUncertain": {
+    "description": "NailFree journey copy: I am not sure"
+  },
+  "journeySkipToday": "Skip tracking today",
+  "@journeySkipToday": {
+    "description": "NailFree journey copy: Skip tracking today"
+  },
+  "journeyDailyStatus": "Today’s confirmation",
+  "@journeyDailyStatus": {
+    "description": "NailFree journey copy: Today’s confirmation"
+  },
+  "journeyMissing": "No confirmation recorded",
+  "@journeyMissing": {
+    "description": "NailFree journey copy: No confirmation recorded"
+  },
+  "journeySetback": "One difficult moment doesn’t erase the practice you’ve already completed.",
+  "@journeySetback": {
+    "description": "NailFree journey copy: One difficult moment doesn’t erase the practice you’ve already completed."
+  },
+  "journeySaved": "Saved",
+  "@journeySaved": {
+    "description": "NailFree journey copy: Saved"
+  },
+  "journeyTryAgain": "Couldn’t save. Please try again.",
+  "@journeyTryAgain": {
+    "description": "NailFree journey copy: Couldn’t save. Please try again."
+  },
+  "journeyOpen": "Open",
+  "@journeyOpen": {
+    "description": "NailFree journey copy: Open"
+  },
+  "journeyDone": "Done",
+  "@journeyDone": {
+    "description": "NailFree journey copy: Done"
+  },
+  "journeyClose": "Close",
+  "@journeyClose": {
+    "description": "NailFree journey copy: Close"
+  },
+  "journeyStart": "Start",
+  "@journeyStart": {
+    "description": "NailFree journey copy: Start"
+  },
+  "journeyCancel": "Cancel",
+  "@journeyCancel": {
+    "description": "NailFree journey copy: Cancel"
+  },
+  "journeySave": "Save",
+  "@journeySave": {
+    "description": "NailFree journey copy: Save"
+  },
+  "journeySkip": "Skip",
+  "@journeySkip": {
+    "description": "NailFree journey copy: Skip"
+  },
+  "journeyOptional": "Optional",
+  "@journeyOptional": {
+    "description": "NailFree journey copy: Optional"
+  },
+  "journeySettings": "Settings",
+  "@journeySettings": {
+    "description": "NailFree journey copy: Settings"
+  },
+  "journeyPhotos": "Photo journal",
+  "@journeyPhotos": {
+    "description": "NailFree journey copy: Photo journal"
+  },
+  "journeyPhotosHint": "Keep a private visual record over time.",
+  "@journeyPhotosHint": {
+    "description": "NailFree journey copy: Keep a private visual record over time."
+  },
+  "journeyPhotoCheckIn": "Photo check-in",
+  "@journeyPhotoCheckIn": {
+    "description": "NailFree journey copy: Photo check-in"
+  },
+  "journeyStreak": "Current confirmed streak",
+  "@journeyStreak": {
+    "description": "NailFree journey copy: Current confirmed streak"
+  },
+  "journeyLongest": "Longest confirmed streak",
+  "@journeyLongest": {
+    "description": "NailFree journey copy: Longest confirmed streak"
+  },
+  "journeyBiteFreeDays": "Confirmed bite-free days",
+  "@journeyBiteFreeDays": {
+    "description": "NailFree journey copy: Confirmed bite-free days"
+  },
+  "journeyUrges": "Noticed urges",
+  "@journeyUrges": {
+    "description": "NailFree journey copy: Noticed urges"
+  },
+  "journeyAlternatives": "Alternatives practiced",
+  "@journeyAlternatives": {
+    "description": "NailFree journey copy: Alternatives practiced"
+  },
+  "journeyExercises": "Completed activities",
+  "@journeyExercises": {
+    "description": "NailFree journey copy: Completed activities"
+  },
+  "journeyCheckIns": "Days with a check-in",
+  "@journeyCheckIns": {
+    "description": "NailFree journey copy: Days with a check-in"
+  },
+  "journeyInsights": "Trigger journal",
+  "@journeyInsights": {
+    "description": "NailFree journey copy: Trigger journal"
+  },
+  "journeyInsightsHint": "Counts reflect the contexts you chose to record.",
+  "@journeyInsightsHint": {
+    "description": "NailFree journey copy: Counts reflect the contexts you chose to record."
+  },
+  "journeyInsightsEmpty": "Record a few contexts to see your notes here.",
+  "@journeyInsightsEmpty": {
+    "description": "NailFree journey copy: Record a few contexts to see your notes here."
+  },
+  "journeyRecentWeek": "Last 7 days",
+  "@journeyRecentWeek": {
+    "description": "NailFree journey copy: Last 7 days"
+  },
+  "journeyPreviousWeek": "Previous 7 days",
+  "@journeyPreviousWeek": {
+    "description": "NailFree journey copy: Previous 7 days"
+  },
+  "journeyDataCoverage": "Entries with context",
+  "@journeyDataCoverage": {
+    "description": "NailFree journey copy: Entries with context"
+  },
+  "journeyHandMap": "Hand map",
+  "@journeyHandMap": {
+    "description": "NailFree journey copy: Hand map"
+  },
+  "journeyHandMapHint": "Choose fingers to track or leave this blank.",
+  "@journeyHandMapHint": {
+    "description": "NailFree journey copy: Choose fingers to track or leave this blank."
+  },
+  "journeyFingerNote": "Private note",
+  "@journeyFingerNote": {
+    "description": "NailFree journey copy: Private note"
+  },
+  "journeyFingerPhoto": "Open photo journal",
+  "@journeyFingerPhoto": {
+    "description": "NailFree journey copy: Open photo journal"
+  },
+  "journeyPickFinger": "Select a finger",
+  "@journeyPickFinger": {
+    "description": "NailFree journey copy: Select a finger"
+  },
+  "journeyFingerTracking": "Saved tracking preferences",
+  "@journeyFingerTracking": {
+    "description": "NailFree journey copy: Saved tracking preferences"
+  },
+  "journeySaveFingerTracking": "Save tracking selection",
+  "@journeySaveFingerTracking": {
+    "description": "NailFree journey copy: Save tracking selection"
+  },
+  "journeyContext": "Context",
+  "@journeyContext": {
+    "description": "NailFree journey copy: Context"
+  },
+  "journeyNoContext": "No context",
+  "@journeyNoContext": {
+    "description": "NailFree journey copy: No context"
+  },
+  "journeyWork": "Working",
+  "@journeyWork": {
+    "description": "NailFree journey copy: Working"
+  },
+  "journeyStudy": "Studying",
+  "@journeyStudy": {
+    "description": "NailFree journey copy: Studying"
+  },
+  "journeyTv": "Watching television",
+  "@journeyTv": {
+    "description": "NailFree journey copy: Watching television"
+  },
+  "journeyPhone": "Using my phone",
+  "@journeyPhone": {
+    "description": "NailFree journey copy: Using my phone"
+  },
+  "journeyStress": "Stressful situations",
+  "@journeyStress": {
+    "description": "NailFree journey copy: Stressful situations"
+  },
+  "journeyBoredom": "Boredom",
+  "@journeyBoredom": {
+    "description": "NailFree journey copy: Boredom"
+  },
+  "journeyConcentration": "Concentrating",
+  "@journeyConcentration": {
+    "description": "NailFree journey copy: Concentrating"
+  },
+  "journeyEdge": "Rough nail edge",
+  "@journeyEdge": {
+    "description": "NailFree journey copy: Rough nail edge"
+  },
+  "journeyMeeting": "In a meeting",
+  "@journeyMeeting": {
+    "description": "NailFree journey copy: In a meeting"
+  },
+  "journeyCommute": "Commuting",
+  "@journeyCommute": {
+    "description": "NailFree journey copy: Commuting"
+  },
+  "journeyToolkit": "Alternative responses",
+  "@journeyToolkit": {
+    "description": "NailFree journey copy: Alternative responses"
+  },
+  "journeyFavorite": "Add to favorites",
+  "@journeyFavorite": {
+    "description": "NailFree journey copy: Add to favorites"
+  },
+  "journeyRemoveFavorite": "Remove from favorites",
+  "@journeyRemoveFavorite": {
+    "description": "NailFree journey copy: Remove from favorites"
+  },
+  "journeyFavorites": "Favorites",
+  "@journeyFavorites": {
+    "description": "NailFree journey copy: Favorites"
+  },
+  "journeyObject": "Hold a small object",
+  "@journeyObject": {
+    "description": "NailFree journey copy: Hold a small object"
+  },
+  "journeyLap": "Rest hands on your lap",
+  "@journeyLap": {
+    "description": "NailFree journey copy: Rest hands on your lap"
+  },
+  "journeyFist": "Gently close your hands",
+  "@journeyFist": {
+    "description": "NailFree journey copy: Gently close your hands"
+  },
+  "journeyRelax": "Pause and relax your hands",
+  "@journeyRelax": {
+    "description": "NailFree journey copy: Pause and relax your hands"
+  },
+  "journeyFile": "Smooth a rough edge with a nail file",
+  "@journeyFile": {
+    "description": "NailFree journey copy: Smooth a rough edge with a nail file"
+  },
+  "journeyHandActivity": "Try a comfortable hand activity",
+  "@journeyHandActivity": {
+    "description": "NailFree journey copy: Try a comfortable hand activity"
+  },
+  "journeyObjectHint": "Hold a smooth object loosely. Put it down when you need both hands.",
+  "@journeyObjectHint": {
+    "description": "NailFree journey copy: Hold a smooth object loosely. Put it down when you need both hands."
+  },
+  "journeyLapHint": "Let your hands rest where they feel supported. A desk works too.",
+  "@journeyLapHint": {
+    "description": "NailFree journey copy: Let your hands rest where they feel supported. A desk works too."
+  },
+  "journeyFistHint": "Curl your fingers loosely and keep your wrists relaxed. Avoid squeezing.",
+  "@journeyFistHint": {
+    "description": "NailFree journey copy: Curl your fingers loosely and keep your wrists relaxed. Avoid squeezing."
+  },
+  "journeyRelaxHint": "Relax your fingers and notice where your hands are.",
+  "@journeyRelaxHint": {
+    "description": "NailFree journey copy: Relax your fingers and notice where your hands are."
+  },
+  "journeyFileHint": "If a rough edge bothers you, use a clean nail file gently.",
+  "@journeyFileHint": {
+    "description": "NailFree journey copy: If a rough edge bothers you, use a clean nail file gently."
+  },
+  "journeyActivityHint": "Choose an easy action, such as holding a pen or folding a piece of paper.",
+  "@journeyActivityHint": {
+    "description": "NailFree journey copy: Choose an easy action, such as holding a pen or folding a piece of paper."
+  },
+  "journeyIfThen": "My if–then plans",
+  "@journeyIfThen": {
+    "description": "NailFree journey copy: My if–then plans"
+  },
+  "journeyIfThenHint": "Choose a context and an alternative you can use there.",
+  "@journeyIfThenHint": {
+    "description": "NailFree journey copy: Choose a context and an alternative you can use there."
+  },
+  "journeyRemovePlan": "Remove plan",
+  "@journeyRemovePlan": {
+    "description": "NailFree journey copy: Remove plan"
+  },
+  "journeyCare": "Nail care and support",
+  "@journeyCare": {
+    "description": "NailFree journey copy: Nail care and support"
+  },
+  "journeyCareTip": "Keep rough edges smooth with a clean nail file. If you feel discomfort, pause.",
+  "@journeyCareTip": {
+    "description": "NailFree journey copy: Keep rough edges smooth with a clean nail file. If you feel discomfort, pause."
+  },
+  "journeyCareHelp": "For significant pain, recurrent bleeding, swelling, signs of infection, substantial nail damage or persistent distress, contact a healthcare professional.",
+  "@journeyCareHelp": {
+    "description": "NailFree journey copy: For significant pain, recurrent bleeding, swelling, signs of infection, substantial nail damage or persistent distress, contact a healthcare professional."
+  },
+  "journeySosIntroduce": "Notice where your hands are. Choose an action that feels comfortable right now.",
+  "@journeySosIntroduce": {
+    "description": "NailFree journey copy: Notice where your hands are. Choose an action that feels comfortable right now."
+  },
+  "journeySosPractice": "Practice at your own pace. The urge can still be present.",
+  "@journeySosPractice": {
+    "description": "NailFree journey copy: Practice at your own pace. The urge can still be present."
+  },
+  "journeySosComplete": "Return to your activity when you feel ready. If you want, record what happened.",
+  "@journeySosComplete": {
+    "description": "NailFree journey copy: Return to your activity when you feel ready. If you want, record what happened."
+  },
+  "journeyDuration": "Duration",
+  "@journeyDuration": {
+    "description": "NailFree journey copy: Duration"
+  },
+  "journeyHaptics": "Haptic feedback",
+  "@journeyHaptics": {
+    "description": "NailFree journey copy: Haptic feedback"
+  },
+  "journeyPause": "Pause",
+  "@journeyPause": {
+    "description": "NailFree journey copy: Pause"
+  },
+  "journeyResume": "Resume",
+  "@journeyResume": {
+    "description": "NailFree journey copy: Resume"
+  },
+  "journeyObjective": "Objective",
+  "@journeyObjective": {
+    "description": "NailFree journey copy: Objective"
+  },
+  "journeyPractice": "Practice",
+  "@journeyPractice": {
+    "description": "NailFree journey copy: Practice"
+  },
+  "journeyReflection": "Optional reflection",
+  "@journeyReflection": {
+    "description": "NailFree journey copy: Optional reflection"
+  },
+  "journeyMarkComplete": "Complete activity",
+  "@journeyMarkComplete": {
+    "description": "NailFree journey copy: Complete activity"
+  },
+  "journeyAllDone": "Journey activities completed",
+  "@journeyAllDone": {
+    "description": "NailFree journey copy: Journey activities completed"
+  },
+  "journeyContinue": "Continue your journey",
+  "@journeyContinue": {
+    "description": "NailFree journey copy: Continue your journey"
+  },
+  "journeyViewActivity": "View activity",
+  "@journeyViewActivity": {
+    "description": "NailFree journey copy: View activity"
+  },
+  "journeyChallenge": "Weekly practice challenge",
+  "@journeyChallenge": {
+    "description": "NailFree journey copy: Weekly practice challenge"
+  },
+  "journeyChallengeHint": "Practice on a few different days this week. Choose a pace that fits.",
+  "@journeyChallengeHint": {
+    "description": "NailFree journey copy: Practice on a few different days this week. Choose a pace that fits."
+  },
+  "journeyMilestones": "Practice milestones",
+  "@journeyMilestones": {
+    "description": "NailFree journey copy: Practice milestones"
+  },
+  "journeyNoteSaved": "Note saved",
+  "@journeyNoteSaved": {
+    "description": "NailFree journey copy: Note saved"
+  },
+  "journeyNoFingerEvents": "No biting events recorded for this finger.",
+  "@journeyNoFingerEvents": {
+    "description": "NailFree journey copy: No biting events recorded for this finger."
+  },
+  "journeySaveEvent": "Save event",
+  "@journeySaveEvent": {
+    "description": "NailFree journey copy: Save event"
+  },
+  "journeyFinger": "Finger",
+  "@journeyFinger": {
+    "description": "NailFree journey copy: Finger"
+  },
+  "journeyAddBite": "Record a biting event",
+  "@journeyAddBite": {
+    "description": "NailFree journey copy: Record a biting event"
+  },
+  "journeyRetry": "Retry",
+  "@journeyRetry": {
+    "description": "NailFree journey copy: Retry"
+  },
+  "journeyReduceGoal": "Practice goal",
+  "@journeyReduceGoal": {
+    "description": "NailFree journey copy: Practice goal"
+  },
+  "journeyGoalHint": "Choose what you want to focus on now.",
+  "@journeyGoalHint": {
+    "description": "NailFree journey copy: Choose what you want to focus on now."
+  },
+  "journeyNoticeGoal": "Notice more urges",
+  "@journeyNoticeGoal": {
+    "description": "NailFree journey copy: Notice more urges"
+  },
+  "journeyBiteLessGoal": "Bite less often",
+  "@journeyBiteLessGoal": {
+    "description": "NailFree journey copy: Bite less often"
+  },
+  "journeyStopGoal": "Work toward not biting",
+  "@journeyStopGoal": {
+    "description": "NailFree journey copy: Work toward not biting"
+  },
+  "journeySevenGoal": "Try a 7-day challenge",
+  "@journeySevenGoal": {
+    "description": "NailFree journey copy: Try a 7-day challenge"
+  },
+  "journeyThirtyGoal": "Try a 30-day challenge",
+  "@journeyThirtyGoal": {
+    "description": "NailFree journey copy: Try a 30-day challenge"
+  },
+  "journeyNinetyGoal": "Try a 90-day challenge",
+  "@journeyNinetyGoal": {
+    "description": "NailFree journey copy: Try a 90-day challenge"
+  },
+  "journeyDayProgress": "Day {day} of {total}",
+  "@journeyDayProgress": {
+    "description": "NailFree journey formatted copy: journeyDayProgress",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyDays": "{count, plural, =0{0 days} =1{1 day} other{{count} days}}",
+  "@journeyDays": {
+    "description": "NailFree journey formatted copy: journeyDays",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyMinutes": "{count} min",
+  "@journeyMinutes": {
+    "description": "NailFree journey formatted copy: journeyMinutes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeySeconds": "{count} sec",
+  "@journeySeconds": {
+    "description": "NailFree journey formatted copy: journeySeconds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRatio": "{count} of {total}",
+  "@journeyRatio": {
+    "description": "NailFree journey formatted copy: journeyRatio",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPlanText": "If I notice an urge in this situation ({contextName}), I’ll use this response: {action}.",
+  "@journeyPlanText": {
+    "description": "NailFree journey formatted copy: journeyPlanText",
+    "placeholders": {
+      "contextName": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFingerBites": "{count, plural, =1{1 biting event recorded} other{{count} biting events recorded}}",
+  "@journeyFingerBites": {
+    "description": "NailFree journey formatted copy: journeyFingerBites",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyPhotoSchedule": "Optional check-in every {count} days",
+  "@journeyPhotoSchedule": {
+    "description": "NailFree journey formatted copy: journeyPhotoSchedule",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyMoreDays": "View the {count}-day journey",
+  "@journeyMoreDays": {
+    "description": "NailFree journey formatted copy: journeyMoreDays",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoTitle": "Photo journal",
+  "@photoTitle": {
+    "description": "Photo journal: Photo journal"
+  },
+  "photoLocal": "Your photos stay on this device unless you choose to share or export them.",
+  "@photoLocal": {
+    "description": "Photo journal: Your photos stay on this device unless you choose to share or export them."
+  },
+  "photoAdd": "Add a progress photo",
+  "@photoAdd": {
+    "description": "Photo journal: Add a progress photo"
+  },
+  "photoFraming": "Rest your hand on a plain surface. Try to use the same angle and soft light for your next photo.",
+  "@photoFraming": {
+    "description": "Photo journal: Rest your hand on a plain surface. Try to use the same angle and soft light for your next photo."
+  },
+  "photoCamera": "Use camera",
+  "@photoCamera": {
+    "description": "Photo journal: Use camera"
+  },
+  "photoLibrary": "Choose a photo",
+  "@photoLibrary": {
+    "description": "Photo journal: Choose a photo"
+  },
+  "photoCancel": "Cancel",
+  "@photoCancel": {
+    "description": "Photo journal: Cancel"
+  },
+  "photoDone": "Done",
+  "@photoDone": {
+    "description": "Photo journal: Done"
+  },
+  "photoSelect": "Select",
+  "@photoSelect": {
+    "description": "Photo journal: Select"
+  },
+  "photoHandAll": "All",
+  "@photoHandAll": {
+    "description": "Photo journal: All"
+  },
+  "photoHandLeft": "Left",
+  "@photoHandLeft": {
+    "description": "Photo journal: Left"
+  },
+  "photoHandRight": "Right",
+  "@photoHandRight": {
+    "description": "Photo journal: Right"
+  },
+  "photoHandBoth": "Both",
+  "@photoHandBoth": {
+    "description": "Photo journal: Both"
+  },
+  "photoHandUnspecified": "Unspecified",
+  "@photoHandUnspecified": {
+    "description": "Photo journal: Unspecified"
+  },
+  "photoTagHand": "Which hand is in this photo?",
+  "@photoTagHand": {
+    "description": "Photo journal: Which hand is in this photo?"
+  },
+  "photoEmpty": "When you’re ready, add a starting photo to compare with later check-ins.",
+  "@photoEmpty": {
+    "description": "Photo journal: When you’re ready, add a starting photo to compare with later check-ins."
+  },
+  "photoEmptyFilter": "There are no photos for this hand yet.",
+  "@photoEmptyFilter": {
+    "description": "Photo journal: There are no photos for this hand yet."
+  },
+  "photoDelete": "Delete photo",
+  "@photoDelete": {
+    "description": "Photo journal: Delete photo"
+  },
+  "photoDeleteConfirm": "Remove this photo from your NailFree journal?",
+  "@photoDeleteConfirm": {
+    "description": "Photo journal: Remove this photo from your NailFree journal?"
+  },
+  "photoRetry": "Try again",
+  "@photoRetry": {
+    "description": "Photo journal: Try again"
+  },
+  "photoError": "The photo action could not be completed. Check available storage and try again.",
+  "@photoError": {
+    "description": "Photo journal: The photo action could not be completed. Check available storage and try again."
+  },
+  "photoCameraDenied": "Camera access is off. You can enable it in Settings or choose an existing photo.",
+  "@photoCameraDenied": {
+    "description": "Photo journal: Camera access is off. You can enable it in Settings or choose an existing photo."
+  },
+  "photoCameraUnavailable": "A camera is unavailable. You can choose an existing photo instead.",
+  "@photoCameraUnavailable": {
+    "description": "Photo journal: A camera is unavailable. You can choose an existing photo instead."
+  },
+  "photoUnsupported": "The photo journal is currently available on iOS.",
+  "@photoUnsupported": {
+    "description": "Photo journal: The photo journal is currently available on iOS."
+  },
+  "photoUnavailable": "Photo unavailable",
+  "@photoUnavailable": {
+    "description": "Photo journal: Photo unavailable"
+  },
+  "photoSelectPrompt": "Choose 2–18 photos. A date range selects from your most recent check-in.",
+  "@photoSelectPrompt": {
+    "description": "Photo journal: Choose 2–18 photos. A date range selects from your most recent check-in."
+  },
+  "photoPeriod": "{days} days",
+  "@photoPeriod": {
+    "description": "Photo journal: {days} days",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "photoCompareCount": "Compare ({count})",
+  "@photoCompareCount": {
+    "description": "Photo journal: Compare ({count})",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoCompare": "Compare photos",
+  "@photoCompare": {
+    "description": "Photo journal: Compare photos"
+  },
+  "photoSlider": "Comparison slider",
+  "@photoSlider": {
+    "description": "Photo journal: Comparison slider"
+  },
+  "photoSideBySide": "Side by side",
+  "@photoSideBySide": {
+    "description": "Photo journal: Side by side"
+  },
+  "photoExportImage": "Create photo collage",
+  "@photoExportImage": {
+    "description": "Photo journal: Create photo collage"
+  },
+  "photoExportVideo": "Create progress video",
+  "@photoExportVideo": {
+    "description": "Photo journal: Create progress video"
+  },
+  "photoSharePrivacy": "Preview the export before sharing. Only the selected photos and options appear in the export.",
+  "@photoSharePrivacy": {
+    "description": "Photo journal: Preview the export before sharing. Only the selected photos and options appear in the export."
+  },
+  "photoPlayPreview": "Play preview",
+  "@photoPlayPreview": {
+    "description": "Photo journal: Play preview"
+  },
+  "photoShare": "Share export",
+  "@photoShare": {
+    "description": "Photo journal: Share export"
+  },
+  "photoEditExport": "Edit export",
+  "@photoEditExport": {
+    "description": "Photo journal: Edit export"
+  },
+  "photoSeconds": "{seconds} s",
+  "@photoSeconds": {
+    "description": "Photo journal: {seconds} s",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "photoDates": "Include dates",
+  "@photoDates": {
+    "description": "Photo journal: Include dates"
+  },
+  "photoBranding": "Include NailFree name",
+  "@photoBranding": {
+    "description": "Photo journal: Include NailFree name"
+  },
+  "photoCrossfade": "Fade between photos",
+  "@photoCrossfade": {
+    "description": "Photo journal: Fade between photos"
+  },
+  "photoCaption": "Optional caption",
+  "@photoCaption": {
+    "description": "Photo journal: Optional caption"
+  },
+  "photoPreview": "Generate preview",
+  "@photoPreview": {
+    "description": "Photo journal: Generate preview"
+  },
+  "quizNext": "Continue",
+  "@quizNext": {
+    "description": "NailFree onboarding copy for next."
+  },
+  "quizSkip": "Skip",
+  "@quizSkip": {
+    "description": "NailFree onboarding copy for skip."
+  },
+  "quizBack": "Back",
+  "@quizBack": {
+    "description": "NailFree onboarding copy for back."
+  },
+  "quizPlan": "See my plan",
+  "@quizPlan": {
+    "description": "NailFree onboarding copy for plan."
+  },
+  "quizStep": "Step {step} of {total}",
+  "@quizStep": {
+    "description": "NailFree onboarding copy for step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSelectOne": "Choose one answer.",
+  "@quizSelectOne": {
+    "description": "NailFree onboarding copy for selectOne."
+  },
+  "quizSelectMany": "Choose any that fit.",
+  "@quizSelectMany": {
+    "description": "NailFree onboarding copy for selectMany."
+  },
+  "quizTitle0": "Imagine being more in control of your nail biting.",
+  "@quizTitle0": {
+    "description": "NailFree onboarding copy for title0."
+  },
+  "quizTitle1": "Why do you want to stop biting your nails?",
+  "@quizTitle1": {
+    "description": "NailFree onboarding copy for title1."
+  },
+  "quizTitle2": "How long have you been biting your nails?",
+  "@quizTitle2": {
+    "description": "NailFree onboarding copy for title2."
+  },
+  "quizTitle3": "You’re not alone.",
+  "@quizTitle3": {
+    "description": "NailFree onboarding copy for title3."
+  },
+  "quizTitle4": "How often do you bite your nails?",
+  "@quizTitle4": {
+    "description": "NailFree onboarding copy for title4."
+  },
+  "quizTitle5": "When do you usually notice you’re biting?",
+  "@quizTitle5": {
+    "description": "NailFree onboarding copy for title5."
+  },
+  "quizTitle6": "Which nails do you tend to bite most?",
+  "@quizTitle6": {
+    "description": "NailFree onboarding copy for title6."
+  },
+  "quizTitle7": "When are you most likely to bite?",
+  "@quizTitle7": {
+    "description": "NailFree onboarding copy for title7."
+  },
+  "quizTitle8": "The habit loop",
+  "@quizTitle8": {
+    "description": "NailFree onboarding copy for title8."
+  },
+  "quizTitle9": "How many episodes do you notice in a typical day?",
+  "@quizTitle9": {
+    "description": "NailFree onboarding copy for title9."
+  },
+  "quizTitle10": "See your weekly pattern",
+  "@quizTitle10": {
+    "description": "NailFree onboarding copy for title10."
+  },
+  "quizTitle11": "What have you tried before?",
+  "@quizTitle11": {
+    "description": "NailFree onboarding copy for title11."
+  },
+  "quizTitle12": "What would you most like to improve?",
+  "@quizTitle12": {
+    "description": "NailFree onboarding copy for title12."
+  },
+  "quizTitle13": "How fingernails naturally grow",
+  "@quizTitle13": {
+    "description": "NailFree onboarding copy for title13."
+  },
+  "quizTitle14": "What could you do when you notice an urge?",
+  "@quizTitle14": {
+    "description": "NailFree onboarding copy for title14."
+  },
+  "quizTitle15": "Try Urge SOS",
+  "@quizTitle15": {
+    "description": "NailFree onboarding copy for title15."
+  },
+  "quizTitle16": "Take a private starting photo",
+  "@quizTitle16": {
+    "description": "NailFree onboarding copy for title16."
+  },
+  "quizTitle17": "What would you like to work toward?",
+  "@quizTitle17": {
+    "description": "NailFree onboarding copy for title17."
+  },
+  "quizTitle18": "What your answers suggest",
+  "@quizTitle18": {
+    "description": "NailFree onboarding copy for title18."
+  },
+  "quizTitle19": "Your first 30 days",
+  "@quizTitle19": {
+    "description": "NailFree onboarding copy for title19."
+  },
+  "quizTitle20": "Your personal plan",
+  "@quizTitle20": {
+    "description": "NailFree onboarding copy for title20."
+  },
+  "quizTagline": "Small steps. Healthier habits.",
+  "@quizTagline": {
+    "description": "NailFree onboarding copy for tagline."
+  },
+  "quizIntro": "NailFree creates a personal plan for noticing urges and practicing alternatives. Full program access requires payment.",
+  "@quizIntro": {
+    "description": "NailFree onboarding copy for intro."
+  },
+  "quizHealth": "Have healthier-looking nails",
+  "@quizHealth": {
+    "description": "NailFree onboarding copy for health."
+  },
+  "quizConfidence": "Feel more confident about my hands",
+  "@quizConfidence": {
+    "description": "NailFree onboarding copy for confidence."
+  },
+  "quizControl": "Gain control over the habit",
+  "@quizControl": {
+    "description": "NailFree onboarding copy for control."
+  },
+  "quizComfort": "Reduce discomfort",
+  "@quizComfort": {
+    "description": "NailFree onboarding copy for comfort."
+  },
+  "quizGrow": "Grow my nails",
+  "@quizGrow": {
+    "description": "NailFree onboarding copy for grow."
+  },
+  "quizAutomatic": "Automatic biting",
+  "@quizAutomatic": {
+    "description": "NailFree onboarding copy for automatic."
+  },
+  "quizOther": "Other reasons",
+  "@quizOther": {
+    "description": "NailFree onboarding copy for other."
+  },
+  "quizUnder6": "Less than 6 months",
+  "@quizUnder6": {
+    "description": "NailFree onboarding copy for under6."
+  },
+  "quizMonth6": "6–12 months",
+  "@quizMonth6": {
+    "description": "NailFree onboarding copy for month6."
+  },
+  "quizYear1": "1–3 years",
+  "@quizYear1": {
+    "description": "NailFree onboarding copy for year1."
+  },
+  "quizYear3": "3–5 years",
+  "@quizYear3": {
+    "description": "NailFree onboarding copy for year3."
+  },
+  "quizYear5": "5–10 years",
+  "@quizYear5": {
+    "description": "NailFree onboarding copy for year5."
+  },
+  "quizOver10": "More than 10 years",
+  "@quizOver10": {
+    "description": "NailFree onboarding copy for over10."
+  },
+  "quizUnsure": "I’m not sure",
+  "@quizUnsure": {
+    "description": "NailFree onboarding copy for unsure."
+  },
+  "quizUnderWeek": "Less than once a week",
+  "@quizUnderWeek": {
+    "description": "NailFree onboarding copy for under_week."
+  },
+  "quizWeekly": "A few times a week",
+  "@quizWeekly": {
+    "description": "NailFree onboarding copy for weekly."
+  },
+  "quizDaily": "About once a day",
+  "@quizDaily": {
+    "description": "NailFree onboarding copy for daily."
+  },
+  "quizMulti": "Several times per day",
+  "@quizMulti": {
+    "description": "NailFree onboarding copy for multi."
+  },
+  "quizFrequencyAutomatic": "Often without noticing",
+  "@quizFrequencyAutomatic": {
+    "description": "NailFree onboarding copy for frequency_automatic."
+  },
+  "quizAwarenessBefore": "Before I start",
+  "@quizAwarenessBefore": {
+    "description": "NailFree onboarding copy for awareness_before."
+  },
+  "quizAwarenessDuring": "While I’m doing it",
+  "@quizAwarenessDuring": {
+    "description": "NailFree onboarding copy for awareness_during."
+  },
+  "quizAwarenessAfter": "After I’ve already bitten them",
+  "@quizAwarenessAfter": {
+    "description": "NailFree onboarding copy for awareness_after."
+  },
+  "quizAwarenessOthers": "Someone else tells me",
+  "@quizAwarenessOthers": {
+    "description": "NailFree onboarding copy for awareness_others."
+  },
+  "quizAwarenessVaries": "It varies",
+  "@quizAwarenessVaries": {
+    "description": "NailFree onboarding copy for awareness_varies."
+  },
+  "quizAll": "All nails",
+  "@quizAll": {
+    "description": "NailFree onboarding copy for all."
+  },
+  "quizVaries": "It varies",
+  "@quizVaries": {
+    "description": "NailFree onboarding copy for varies."
+  },
+  "quizLeft": "Left hand",
+  "@quizLeft": {
+    "description": "NailFree onboarding copy for left."
+  },
+  "quizRight": "Right hand",
+  "@quizRight": {
+    "description": "NailFree onboarding copy for right."
+  },
+  "quizThumb": "Thumb",
+  "@quizThumb": {
+    "description": "NailFree onboarding copy for thumb."
+  },
+  "quizIndex": "Index",
+  "@quizIndex": {
+    "description": "NailFree onboarding copy for index."
+  },
+  "quizMiddle": "Middle",
+  "@quizMiddle": {
+    "description": "NailFree onboarding copy for middle."
+  },
+  "quizRing": "Ring",
+  "@quizRing": {
+    "description": "NailFree onboarding copy for ring."
+  },
+  "quizPinky": "Little",
+  "@quizPinky": {
+    "description": "NailFree onboarding copy for pinky."
+  },
+  "quizHands": "Tap each nail you want to select.",
+  "@quizHands": {
+    "description": "NailFree onboarding copy for hands."
+  },
+  "quizWork": "Working",
+  "@quizWork": {
+    "description": "NailFree onboarding copy for work."
+  },
+  "quizStudy": "Studying",
+  "@quizStudy": {
+    "description": "NailFree onboarding copy for study."
+  },
+  "quizTv": "Watching television",
+  "@quizTv": {
+    "description": "NailFree onboarding copy for tv."
+  },
+  "quizPhone": "Using my phone",
+  "@quizPhone": {
+    "description": "NailFree onboarding copy for phone."
+  },
+  "quizStress": "In stressful situations",
+  "@quizStress": {
+    "description": "NailFree onboarding copy for stress."
+  },
+  "quizBoredom": "When bored",
+  "@quizBoredom": {
+    "description": "NailFree onboarding copy for boredom."
+  },
+  "quizConcentration": "When concentrating",
+  "@quizConcentration": {
+    "description": "NailFree onboarding copy for concentration."
+  },
+  "quizEdge": "When I notice a rough edge",
+  "@quizEdge": {
+    "description": "NailFree onboarding copy for edge."
+  },
+  "quizNone": "No obvious trigger",
+  "@quizNone": {
+    "description": "NailFree onboarding copy for none."
+  },
+  "quizTrigger": "Trigger",
+  "@quizTrigger": {
+    "description": "NailFree onboarding copy for trigger."
+  },
+  "quizUrge": "Urge or automatic movement",
+  "@quizUrge": {
+    "description": "NailFree onboarding copy for urge."
+  },
+  "quizBite": "Nail biting",
+  "@quizBite": {
+    "description": "NailFree onboarding copy for bite."
+  },
+  "quizLoop": "Noticing triggers gives you a chance to practice a different response.",
+  "@quizLoop": {
+    "description": "NailFree onboarding copy for loop."
+  },
+  "quizEpisode": "Count a stretch of biting as one episode, even if you bite more than one nail.",
+  "@quizEpisode": {
+    "description": "NailFree onboarding copy for episode."
+  },
+  "quizExact": "Enter an exact number",
+  "@quizExact": {
+    "description": "NailFree onboarding copy for exact."
+  },
+  "quizRange4": "10 or more",
+  "@quizRange4": {
+    "description": "NailFree onboarding copy for range4."
+  },
+  "quizWeekLabel": "Estimated episodes per week",
+  "@quizWeekLabel": {
+    "description": "NailFree onboarding copy for weekLabel."
+  },
+  "quizWeekBody": "Calculated from your daily estimate. Each noticed urge is an opportunity to practice a different response.",
+  "@quizWeekBody": {
+    "description": "NailFree onboarding copy for weekBody."
+  },
+  "quizPolish": "Bitter nail polish",
+  "@quizPolish": {
+    "description": "NailFree onboarding copy for polish."
+  },
+  "quizTrim": "Keeping nails short",
+  "@quizTrim": {
+    "description": "NailFree onboarding copy for trim."
+  },
+  "quizManicure": "Manicures",
+  "@quizManicure": {
+    "description": "NailFree onboarding copy for manicure."
+  },
+  "quizFidget": "Fidget objects",
+  "@quizFidget": {
+    "description": "NailFree onboarding copy for fidget."
+  },
+  "quizTracking": "Habit tracking",
+  "@quizTracking": {
+    "description": "NailFree onboarding copy for tracking."
+  },
+  "quizWillpower": "Willpower",
+  "@quizWillpower": {
+    "description": "NailFree onboarding copy for willpower."
+  },
+  "quizSupport": "Support from someone",
+  "@quizSupport": {
+    "description": "NailFree onboarding copy for support."
+  },
+  "quizProfessional": "Professional support",
+  "@quizProfessional": {
+    "description": "NailFree onboarding copy for professional."
+  },
+  "quizNothing": "Nothing yet",
+  "@quizNothing": {
+    "description": "NailFree onboarding copy for nothing."
+  },
+  "quizAppearance": "Nail appearance",
+  "@quizAppearance": {
+    "description": "NailFree onboarding copy for appearance."
+  },
+  "quizUrges": "Frequent urges",
+  "@quizUrges": {
+    "description": "NailFree onboarding copy for urges."
+  },
+  "quizSetbacks": "Maintaining earlier progress",
+  "@quizSetbacks": {
+    "description": "NailFree onboarding copy for setbacks."
+  },
+  "quizSafety": "When to seek professional care",
+  "@quizSafety": {
+    "description": "NailFree onboarding copy for safety."
+  },
+  "quizSafetyBody": "Seek advice from a qualified healthcare professional for significant pain, recurrent bleeding, swelling, signs of infection, substantial nail damage, or persistent distress. This is general educational information.",
+  "@quizSafetyBody": {
+    "description": "NailFree onboarding copy for safetyBody."
+  },
+  "quizDays": "{days} days",
+  "@quizDays": {
+    "description": "NailFree onboarding copy for days.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "quizToday": "Today",
+  "@quizToday": {
+    "description": "NailFree onboarding copy for today."
+  },
+  "quizGrowthLabel": "Illustrative reference growth",
+  "@quizGrowthLabel": {
+    "description": "NailFree onboarding copy for growthLabel."
+  },
+  "quizObject": "Hold a small object",
+  "@quizObject": {
+    "description": "NailFree onboarding copy for object."
+  },
+  "quizLap": "Rest my hands on my lap",
+  "@quizLap": {
+    "description": "NailFree onboarding copy for lap."
+  },
+  "quizFist": "Gently close my hands",
+  "@quizFist": {
+    "description": "NailFree onboarding copy for fist."
+  },
+  "quizRelax": "Pause and relax my hands",
+  "@quizRelax": {
+    "description": "NailFree onboarding copy for relax."
+  },
+  "quizFile": "Use a nail file for rough edges",
+  "@quizFile": {
+    "description": "NailFree onboarding copy for file."
+  },
+  "quizActivity": "Try another comfortable hand activity",
+  "@quizActivity": {
+    "description": "NailFree onboarding copy for activity."
+  },
+  "quizSosIntro": "Notice the urge or movement. Pick a comfortable alternative and try it briefly, then return to what you were doing. You can practice without a real urge.",
+  "@quizSosIntro": {
+    "description": "NailFree onboarding copy for sosIntro."
+  },
+  "quizSosPractice": "The aim is to practice an alternative response.",
+  "@quizSosPractice": {
+    "description": "NailFree onboarding copy for sosPractice."
+  },
+  "quizPractice": "Start 30-second practice",
+  "@quizPractice": {
+    "description": "NailFree onboarding copy for practice."
+  },
+  "quizStopPractice": "Stop practice",
+  "@quizStopPractice": {
+    "description": "NailFree onboarding copy for stopPractice."
+  },
+  "quizDonePractice": "Practice complete. Return to your activity.",
+  "@quizDonePractice": {
+    "description": "NailFree onboarding copy for donePractice."
+  },
+  "quizHaptics": "Completion vibration",
+  "@quizHaptics": {
+    "description": "NailFree onboarding copy for haptics."
+  },
+  "quizPhoto": "Your progress photos stay on your device unless you choose to export or share them. You can continue without a photo.",
+  "@quizPhoto": {
+    "description": "NailFree onboarding copy for photo."
+  },
+  "quizCamera": "Take a photo",
+  "@quizCamera": {
+    "description": "NailFree onboarding copy for camera."
+  },
+  "quizPicker": "Choose a photo",
+  "@quizPicker": {
+    "description": "NailFree onboarding copy for picker."
+  },
+  "quizPhotoError": "Couldn’t add the photo. Check your permissions or continue without one.",
+  "@quizPhotoError": {
+    "description": "NailFree onboarding copy for photoError."
+  },
+  "quizGoalUrges": "Notice urges more often",
+  "@quizGoalUrges": {
+    "description": "NailFree onboarding copy for goal_urges."
+  },
+  "quizGoalReduce": "Bite less frequently",
+  "@quizGoalReduce": {
+    "description": "NailFree onboarding copy for goal_reduce."
+  },
+  "quizGoal7": "Complete a 7-day challenge",
+  "@quizGoal7": {
+    "description": "NailFree onboarding copy for goal_7."
+  },
+  "quizGoal30": "Complete a 30-day challenge",
+  "@quizGoal30": {
+    "description": "NailFree onboarding copy for goal_30."
+  },
+  "quizGoal90": "Work toward 90 days of practice",
+  "@quizGoal90": {
+    "description": "NailFree onboarding copy for goal_90."
+  },
+  "quizGoalStop": "Gradually stop biting",
+  "@quizGoalStop": {
+    "description": "NailFree onboarding copy for goal_stop."
+  },
+  "quizAdjust": "You can change your goal as you go.",
+  "@quizAdjust": {
+    "description": "NailFree onboarding copy for adjust."
+  },
+  "quizProfile": "Your answers guide these practice areas.",
+  "@quizProfile": {
+    "description": "NailFree onboarding copy for profile."
+  },
+  "quizExplore": "Start with noticing one situation or movement you want to understand better.",
+  "@quizExplore": {
+    "description": "NailFree onboarding copy for explore."
+  },
+  "quizWeek1": "Week 1 · Notice triggers and automatic movements",
+  "@quizWeek1": {
+    "description": "NailFree onboarding copy for week1."
+  },
+  "quizWeek2": "Week 2 · Practice alternative responses",
+  "@quizWeek2": {
+    "description": "NailFree onboarding copy for week2."
+  },
+  "quizWeek3": "Week 3 · Change cues and routines",
+  "@quizWeek3": {
+    "description": "NailFree onboarding copy for week3."
+  },
+  "quizWeek4": "Week 4 · Prepare for setbacks and keep what works",
+  "@quizWeek4": {
+    "description": "NailFree onboarding copy for week4."
+  },
+  "quizExtend": "You can continue with 60- and 90-day activities.",
+  "@quizExtend": {
+    "description": "NailFree onboarding copy for extend."
+  },
+  "quizYourTriggers": "Your triggers",
+  "@quizYourTriggers": {
+    "description": "NailFree onboarding copy for yourTriggers."
+  },
+  "quizYourAlternatives": "Your alternatives",
+  "@quizYourAlternatives": {
+    "description": "NailFree onboarding copy for yourAlternatives."
+  },
+  "quizPhotoSchedule": "Optional photo check-in every {days} days",
+  "@quizPhotoSchedule": {
+    "description": "NailFree onboarding copy for photoSchedule.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "quizDurationMinutes": "{minutes} min",
+  "@quizDurationMinutes": {
+    "description": "NailFree onboarding copy for durationMinutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "quizChallenge": "First milestone · {days} days",
+  "@quizChallenge": {
+    "description": "NailFree onboarding copy for challenge.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSource": "Study source",
+  "@quizSource": {
+    "description": "NailFree onboarding copy for source."
+  },
+  "quizOk": "OK",
+  "@quizOk": {
+    "description": "NailFree onboarding copy for ok."
+  },
+  "quizSettings": "Settings",
+  "@quizSettings": {
+    "description": "NailFree onboarding copy for settings."
+  },
+  "quizHelped": "What helped, even a little?",
+  "quizUnlock": "Unlock my plan",
+  "@quizHelped": {
+    "description": "Optional follow-up on previously tried approaches."
+  },
+  "@quizUnlock": {
+    "description": "Opens the paywall from the personalised plan preview."
+  },
+  "journeyAttachPhoto": "Attach a photo",
+  "@journeyAttachPhoto": {
+    "description": "NailFree journey copy: Attach a photo"
+  },
+  "journeyMakePlan": "Create plan",
+  "@journeyMakePlan": {
+    "description": "NailFree journey copy: Create plan"
+  },
+  "photoChangeDate": "Change check-in date",
+  "photoExportSingle": "Export photo",
+  "@photoChangeDate": {
+    "description": "Change check-in date"
+  },
+  "@photoExportSingle": {
+    "description": "Export photo"
+  },
+  "journeyLinkedPhotoMissing": "This linked photo is no longer available.",
+  "@journeyLinkedPhotoMissing": {
+    "description": "NailFree journey copy: This linked photo is no longer available."
+  },
+  "journeyLinkedPhoto": "Linked photo {count}",
+  "@journeyLinkedPhoto": {
+    "description": "NailFree journey formatted copy: journeyLinkedPhoto",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneTitle": "Milestone card",
+  "@milestoneTitle": {
+    "description": "Milestone card title label"
+  },
+  "milestonePracticeDays": "Days practiced in the past 7 days",
+  "@milestonePracticeDays": {
+    "description": "Milestone card practicedays label"
+  },
+  "milestoneResponses": "Alternative responses practiced",
+  "@milestoneResponses": {
+    "description": "Milestone card responses label"
+  },
+  "milestoneActivities": "Activities completed",
+  "@milestoneActivities": {
+    "description": "Milestone card activities label"
+  },
+  "milestonePrivacy": "The card includes only the milestone shown here.",
+  "@milestonePrivacy": {
+    "description": "Milestone card privacy label"
+  },
+  "milestoneChoose": "Choose a milestone",
+  "@milestoneChoose": {
+    "description": "Milestone card choose label"
+  },
+  "milestoneShare": "Share milestone card",
+  "@milestoneShare": {
+    "description": "Milestone card share label"
+  },
+  "milestoneError": "The card couldn’t be shared. Try again.",
+  "@milestoneError": {
+    "description": "Milestone card error label"
+  },
+  "journeyGoalDays": "{count}-day goal",
+  "@journeyGoalDays": {
+    "description": "NailFree journey formatted copy: journeyGoalDays",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallPracticeFirst": "Practice a different response when you need it. Premium includes Urge SOS, your daily plan, personal insights, challenges, private photo comparisons and the hand map.",
+  "@paywallPracticeFirst": {
+    "description": "Optional practice-first premium benefits copy."
   }
 }

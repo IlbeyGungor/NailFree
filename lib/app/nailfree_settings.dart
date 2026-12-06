@@ -1,0 +1,268 @@
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/alarm/alarm_service.dart';
+import '../core/iap/storekit_service.dart';
+import '../core/preferences/preferences_service.dart';
+import '../features/photos/photo_journal.dart';
+import '../l10n/app_localizations.dart';
+import 'nailfree_native.dart';
+
+Future<void> showNailFreeInformation(
+  BuildContext context,
+  String title,
+  String body, {
+  Future<void> Function()? confirm,
+  String? confirmLabel,
+}) {
+  final strings = AppLocalizations.of(context);
+  return showCupertinoDialog<void>(
+    context: context,
+    builder: (context) => CupertinoAlertDialog(
+      title: Text(title),
+      content: Text(body),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.pop(context),
+          child: Text(strings.closeAction),
+        ),
+        if (confirm != null)
+          CupertinoDialogAction(
+            onPressed: () async {
+              Navigator.pop(context);
+              await confirm();
+            },
+            child: Text(confirmLabel ?? strings.shareAction),
+          ),
+      ],
+    ),
+  );
+}
+
+class NailFreeSettings extends ConsumerStatefulWidget {
+  const NailFreeSettings({
+    super.key,
+    required this.onDelete,
+    required this.exportRecords,
+    this.fullAccess = true,
+  });
+
+  final Future<void> Function() onDelete;
+  final Future<Object> Function() exportRecords;
+  final bool fullAccess;
+
+  @override
+  ConsumerState<NailFreeSettings> createState() => _NailFreeSettingsState();
+}
+
+class _NailFreeSettingsState extends ConsumerState<NailFreeSettings> {
+  bool _busy = false;
+
+  Future<void> _perform(Future<void> Function() work) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await work();
+    } catch (_) {
+      if (!mounted) return;
+      final strings = AppLocalizations.of(context);
+      await showNailFreeInformation(
+          context, strings.settings, strings.retryError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _reminder() async {
+    var time = DateTime(2026, 1, 1, 19);
+    final strings = AppLocalizations.of(context);
+    final prefs = ref.read(sharedPreferencesProvider);
+    final saved = prefs.getInt('nailfree.reminder.minutes');
+    if (saved != null) time = DateTime(2026, 1, 1, saved ~/ 60, saved % 60);
+    final action = await showCupertinoModalPopup<String>(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        title: Text(strings.dailyReminder),
+        message: SizedBox(
+          height: 170,
+          child: CupertinoDatePicker(
+            mode: CupertinoDatePickerMode.time,
+            initialDateTime: time,
+            onDateTimeChanged: (value) => time = value,
+          ),
+        ),
+        actions: [
+          CupertinoActionSheetAction(
+            onPressed: () => Navigator.pop(context, 'save'),
+            child: Text(strings.saveAction),
+          ),
+          if (saved != null)
+            CupertinoActionSheetAction(
+              onPressed: () => Navigator.pop(context, 'disable'),
+              child: Text(strings.cancelAction),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          child: Text(strings.closeAction),
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    final alarms = ref.read(alarmServiceProvider);
+    await _perform(() async {
+      if (action == 'disable') {
+        await alarms.cancelAlarm(NailFreeNative.reminderId);
+        await prefs.remove('nailfree.reminder.minutes');
+        return;
+      }
+      if (!await alarms.requestAuthorization()) throw StateError('permission');
+      await alarms.scheduleAlarm(
+        id: NailFreeNative.reminderId,
+        title: strings.reminderText,
+        hour: time.hour,
+        minute: time.minute,
+        weekdays: const [1, 2, 3, 4, 5, 6, 7],
+      );
+      await prefs.setInt(
+          'nailfree.reminder.minutes', time.hour * 60 + time.minute);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context);
+    final prefs = ref.watch(preferencesServiceProvider);
+    final locale = ref.watch(localeOverrideProvider);
+    final brightness = ref.watch(brightnessOverrideProvider);
+    const languages = {
+      'en': 'English',
+      'de': 'Deutsch',
+      'es': 'Español',
+      'fr': 'Français',
+      'tr': 'Türkçe',
+    };
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(middle: Text(s.settings)),
+      child: SafeArea(
+        child: ListView(
+          children: [
+            CupertinoListSection.insetGrouped(
+              header: Text(s.language),
+              children: [
+                for (final entry in {null: s.system, ...languages}.entries)
+                  CupertinoListTile(
+                    title: Text(entry.value),
+                    trailing: locale?.languageCode == entry.key
+                        ? const Icon(CupertinoIcons.check_mark)
+                        : null,
+                    onTap: () => _perform(() async {
+                      await prefs.setPreferredLocaleCode(entry.key);
+                      if (mounted) {
+                        ref.read(localeOverrideProvider.notifier).state =
+                            entry.key == null ? null : Locale(entry.key!);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+            CupertinoListSection.insetGrouped(
+              header: Text(s.appearance),
+              children: [
+                for (final entry in {
+                  null: s.system,
+                  Brightness.light: s.lightTheme,
+                  Brightness.dark: s.darkTheme,
+                }.entries)
+                  CupertinoListTile(
+                    title: Text(entry.value),
+                    trailing: entry.key == brightness
+                        ? const Icon(CupertinoIcons.check_mark)
+                        : null,
+                    onTap: () => _perform(() async {
+                      await prefs.setPreferredBrightness(entry.key);
+                      if (mounted) {
+                        ref.read(brightnessOverrideProvider.notifier).state =
+                            entry.key;
+                      }
+                    }),
+                  ),
+              ],
+            ),
+            CupertinoListSection.insetGrouped(
+              children: [
+                CupertinoListTile(
+                  title: Text(s.safety),
+                  onTap: () =>
+                      showNailFreeInformation(context, s.safety, s.safetyText),
+                ),
+                CupertinoListTile(
+                  title: Text(s.privacy),
+                  onTap: () => showNailFreeInformation(
+                      context, s.privacy, s.privacyText),
+                ),
+                if (widget.fullAccess && NailFreeNative.available)
+                  CupertinoListTile(
+                      title: Text(s.dailyReminder), onTap: _reminder),
+                if (NailFreeNative.available)
+                  CupertinoListTile(
+                    title: Text(s.paywallManage),
+                    onTap: () =>
+                        _perform(StoreKitService().manageSubscriptions),
+                  ),
+                if (NailFreeNative.available)
+                  CupertinoListTile(
+                    title: Text(s.exportData),
+                    onTap: () => showNailFreeInformation(
+                      context,
+                      s.exportData,
+                      s.privacyText,
+                      confirm: () => _perform(() async {
+                        final records = await widget.exportRecords();
+                        await shareNailFreeText(
+                            const JsonEncoder.withIndent('  ')
+                                .convert(records));
+                      }),
+                    ),
+                  ),
+                if (widget.fullAccess && NailFreeNative.available)
+                  for (final item in {
+                    s.shareChallenge: s.challengeGuide,
+                    s.shareSupport: s.supportGuide,
+                  }.entries)
+                    CupertinoListTile(
+                      title: Text(item.key),
+                      onTap: () => showNailFreeInformation(
+                        context,
+                        item.key,
+                        item.value,
+                        confirm: () => _perform(() async {
+                          await shareNailFreeText(item.value);
+                        }),
+                      ),
+                    ),
+                CupertinoListTile(
+                  title: Text(s.deleteData,
+                      style: const TextStyle(color: CupertinoColors.systemRed)),
+                  onTap: () => showNailFreeInformation(
+                    context,
+                    s.deleteData,
+                    s.deleteDetail,
+                    confirmLabel: s.deleteData,
+                    confirm: () => _perform(() async {
+                      await widget.onDelete();
+                      if (context.mounted) Navigator.pop(context);
+                    }),
+                  ),
+                ),
+              ],
+            ),
+            if (_busy) const CupertinoActivityIndicator(),
+          ],
+        ),
+      ),
+    );
+  }
+}

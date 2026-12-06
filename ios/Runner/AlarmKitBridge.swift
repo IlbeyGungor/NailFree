@@ -5,6 +5,7 @@ import UserNotifications
 
 #if canImport(AlarmKit)
 import AlarmKit
+import SwiftUI
 #endif
 
 /// Bridges Flutter MethodChannel `com.app.alarmkit/methods` and
@@ -155,10 +156,20 @@ final class AlarmKitBridge: NSObject, FlutterStreamHandler {
 
         #if canImport(AlarmKit)
         if #available(iOS 26.0, *), let alarmUUID = UUID(uuidString: id) {
-            // Wire AlarmKit AlarmManager.shared.schedule(id: alarmUUID, configuration: ...)
-            // using AlarmPresentation & Alarm.Schedule.relative(.init(time: .init(hour: hour, minute: minute), repeats: ...))
-            // Keep UNUserNotificationCenter fallback below if AlarmUUID conversion fails or while finalizing Xcode 26 UI intents.
-            _ = alarmUUID
+            let week: [Locale.Weekday] = [
+                .sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday
+            ]
+            let repeats = Array(Set(weekdays)).sorted().compactMap { day in
+                (1...7).contains(day) ? week[day - 1] : nil
+            }
+            let schedule = Alarm.Schedule.relative(.init(
+                time: .init(hour: hour, minute: minute),
+                repeats: repeats.isEmpty ? .never : .weekly(repeats)
+            ))
+            scheduleSystemAlarm(
+                id: alarmUUID, title: title, schedule: schedule, soundName: soundName, result: result
+            )
+            return
         }
         #endif
 
@@ -232,6 +243,17 @@ final class AlarmKitBridge: NSObject, FlutterStreamHandler {
         let title = (args["title"] as? String) ?? "Timer"
         let durationSeconds = max(1, (args["durationSeconds"] as? Int) ?? 60)
 
+        #if canImport(AlarmKit)
+        if #available(iOS 26.0, *), let alarmUUID = UUID(uuidString: id) {
+            scheduleSystemAlarm(
+                id: alarmUUID, title: title,
+                schedule: .fixed(Date().addingTimeInterval(TimeInterval(durationSeconds))),
+                soundName: nil, result: result
+            )
+            return
+        }
+        #endif
+
         let content = UNMutableNotificationContent()
         content.title = title
         content.sound = .default
@@ -251,6 +273,63 @@ final class AlarmKitBridge: NSObject, FlutterStreamHandler {
                     result(id)
                 }
             }
+        }
+    }
+
+    #if canImport(AlarmKit)
+    @available(iOS 26.0, *)
+    private struct ReminderMetadata: AlarmMetadata {}
+
+    @available(iOS 26.0, *)
+    private func scheduleSystemAlarm(
+        id: UUID,
+        title: String,
+        schedule: Alarm.Schedule,
+        soundName: String?,
+        result: @escaping FlutterResult
+    ) {
+        let button = AlarmButton(
+            text: LocalizedStringResource(stringLiteral: Self.dismissTitle),
+            textColor: .white, systemImageName: "xmark"
+        )
+        let alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: title), stopButton: button)
+        let attributes = AlarmAttributes(
+            presentation: AlarmPresentation(alert: alert),
+            metadata: ReminderMetadata(), tintColor: .brown
+        )
+        let configuration = AlarmManager.AlarmConfiguration<ReminderMetadata>.alarm(
+            schedule: schedule,
+            attributes: attributes,
+            sound: soundName.map { .named($0) } ?? .default
+        )
+        Task { @MainActor in
+            do {
+                let manager = AlarmManager.shared
+                if try manager.alarms.contains(where: { $0.id == id }) {
+                    try manager.cancel(id: id)
+                }
+                _ = try await manager.schedule(id: id, configuration: configuration)
+                let identifier = id.uuidString
+                let requestIDs = [identifier.lowercased(), identifier] + (1...7).flatMap {
+                    ["\(identifier.lowercased())_wd\($0)", "\(identifier)_wd\($0)"]
+                }
+                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: requestIDs)
+                self.emitEvent(["type": "scheduled", "id": identifier])
+                result(identifier)
+            } catch {
+                result(FlutterError(code: "SCHEDULE_ERROR", message: error.localizedDescription, details: nil))
+            }
+        }
+    }
+    #endif
+
+    private static var dismissTitle: String {
+        switch Locale.current.language.languageCode?.identifier {
+        case "de": return "Schließen"
+        case "es": return "Cerrar"
+        case "fr": return "Fermer"
+        case "tr": return "Kapat"
+        default: return "Dismiss"
         }
     }
 
@@ -293,6 +372,15 @@ final class AlarmKitBridge: NSObject, FlutterStreamHandler {
                 ]
             }
             DispatchQueue.main.async {
+                #if canImport(AlarmKit)
+                if #available(iOS 26.0, *), let alarms = try? AlarmManager.shared.alarms {
+                    let systemItems: [[String: Any]] = alarms.map { alarm in
+                        ["id": alarm.id.uuidString, "identifier": alarm.id.uuidString]
+                    }
+                    result(items + systemItems)
+                    return
+                }
+                #endif
                 result(items)
             }
         }

@@ -1,1 +1,3 @@
 "NSAlarmKitUsageDescription" = "Ermöglicht der App, zuverlässige Systemwecker und Countdown-Timer zu planen.";
+"NSCameraUsageDescription" = "Nimm ein privates Foto für dein Fortschrittstagebuch auf.";
+"NSPhotoLibraryUsageDescription" = "Wähle ein Foto für dein privates Fortschrittstagebuch aus.";

@@ -17,6 +17,9 @@ class StoreProductInfo {
     required this.displayName,
     required this.description,
     required this.displayPrice,
+    this.periodUnit,
+    this.periodValue,
+    this.productType,
   });
 
   factory StoreProductInfo.fromMap(Map<Object?, Object?> map) {
@@ -25,6 +28,9 @@ class StoreProductInfo {
       displayName: (map['displayName'] as String?) ?? '',
       description: (map['description'] as String?) ?? '',
       displayPrice: (map['displayPrice'] as String?) ?? '',
+      periodUnit: map['periodUnit'] as String?,
+      periodValue: map['periodValue'] as int?,
+      productType: map['productType'] as String?,
     );
   }
 
@@ -32,6 +38,9 @@ class StoreProductInfo {
   final String displayName;
   final String description;
   final String displayPrice;
+  final String? periodUnit;
+  final int? periodValue;
+  final String? productType;
 }
 
 class StoreKitService {
@@ -65,7 +74,7 @@ class StoreKitService {
       _ => StorePurchaseStatus.failed,
     };
     if (parsed == StorePurchaseStatus.purchased) {
-      await _preferences?.setCachedProEntitlement(true);
+      if (_preferences != null) await getActiveEntitlements();
     }
     return parsed;
   }
@@ -77,6 +86,24 @@ class StoreKitService {
     await _preferences?.setCachedProEntitlement(ids.isNotEmpty);
     return ids;
   }
+
+  void observeEntitlementChanges(void Function()? listener) {
+    _channel.setMethodCallHandler(
+      listener == null
+          ? null
+          : (call) async {
+              if (call.method == 'entitlementsChanged') listener();
+            },
+    );
+  }
+
+  Future<void> manageSubscriptions() =>
+      _channel.invokeMethod<void>('manageSubscriptions');
+
+  Future<void> requestReview() => _channel.invokeMethod<void>('requestReview');
+
+  Future<void> openStandardTerms() =>
+      _channel.invokeMethod<void>('openStandardTerms');
 
   Future<List<String>> restorePurchases() async {
     final result = await _channel.invokeListMethod<String>('restorePurchases');

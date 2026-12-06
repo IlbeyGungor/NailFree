@@ -1,5 +1,5 @@
 name: flutter_ios_starter
-description: Offline-first modern iOS-style Flutter starter template with Riverpod, Drift, iOS 26 AlarmKit (iOS 17+ fallback), StoreKit 2, and EN/DE/ES/FR/TR localization.
+description: NailFree offline-first habit practice and progress journal.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -20,6 +20,7 @@ dependencies:
   path: ^1.9.0
   shared_preferences: ^2.3.4
   intl: any
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -31,3 +32,7 @@ dev_dependencies:
 flutter:
   uses-material-design: false
   generate: true
+  assets:
+    - assets/brand/
+  config:
+    enable-swift-package-manager: false

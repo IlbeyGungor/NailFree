@@ -1,1 +1,3 @@
 "NSAlarmKitUsageDescription" = "Allows the app to schedule reliable system alarms and countdown timers.";
+"NSCameraUsageDescription" = "Take a private photo for your progress journal.";
+"NSPhotoLibraryUsageDescription" = "Select a photo for your private progress journal.";

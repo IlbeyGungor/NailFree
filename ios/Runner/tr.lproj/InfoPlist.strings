@@ -1,1 +1,3 @@
 "NSAlarmKitUsageDescription" = "Uygulamanın güvenilir sistem alarmları ve geri sayım sayaçları planlamasına izin verir.";
+"NSCameraUsageDescription" = "İlerleme günlüğün için özel bir fotoğraf çek.";
+"NSPhotoLibraryUsageDescription" = "Özel ilerleme günlüğün için bir fotoğraf seç.";

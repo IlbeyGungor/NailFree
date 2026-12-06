@@ -1,0 +1,349 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
+
+import '../../app/nailfree_logo.dart';
+import '../../core/iap/storekit_service.dart';
+import '../../l10n/app_localizations.dart';
+
+class NailFreeAccessGate extends StatefulWidget {
+  const NailFreeAccessGate({
+    super.key,
+    required this.child,
+    required this.onSafety,
+    required this.onPrivacy,
+    this.onPreview,
+    this.planPreview,
+    this.onEvent,
+    this.onAccessLost,
+  });
+
+  final Widget child;
+  final VoidCallback onSafety;
+  final VoidCallback onPrivacy;
+  final VoidCallback? onPreview;
+  final Widget? planPreview;
+  final void Function(String)? onEvent;
+  final VoidCallback? onAccessLost;
+
+  @override
+  State<NailFreeAccessGate> createState() => _NailFreeAccessGateState();
+}
+
+enum _StoreMessage { unavailable, error, pending, restoredNone }
+
+class _NailFreeAccessGateState extends State<NailFreeAccessGate>
+    with WidgetsBindingObserver {
+  static const _monthly = String.fromEnvironment(
+    'NAILFREE_MONTHLY_PRODUCT_ID',
+    defaultValue: kDebugMode ? 'local.nailfree.monthly' : '',
+  );
+  static const _yearly = String.fromEnvironment(
+    'NAILFREE_YEARLY_PRODUCT_ID',
+    defaultValue: kDebugMode ? 'local.nailfree.yearly' : '',
+  );
+  static const _lifetime =
+      String.fromEnvironment('NAILFREE_LIFETIME_PRODUCT_ID');
+  static const _practiceFirst = bool.fromEnvironment(
+    'NAILFREE_PAYWALL_PRACTICE_FIRST',
+  );
+  static const _candidates = [_monthly, _yearly, _lifetime];
+
+  final _store = StoreKitService();
+  late final _configured = _candidates.where((id) => id.isNotEmpty).toSet();
+  Timer? _timer;
+  bool _checking = true;
+  bool _entitled = false;
+  bool _busy = false;
+  bool _recordedWall = false;
+  bool _waitingForPurchase = false;
+  int _checkGeneration = 0;
+  _StoreMessage? _message;
+  List<StoreProductInfo> _products = const [];
+  bool get _hasStore => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    if (_hasStore) {
+      _store.observeEntitlementChanges(() => unawaited(_refresh()));
+      _timer = Timer.periodic(const Duration(minutes: 1), (_) {
+        if (_entitled &&
+            WidgetsBinding.instance.lifecycleState ==
+                AppLifecycleState.resumed) {
+          unawaited(_refresh());
+        }
+      });
+    }
+    unawaited(_prepare());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (_hasStore) _store.observeEntitlementChanges(null);
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _hasStore) {
+      unawaited(_refresh());
+    }
+  }
+
+  Future<void> _refresh() async {
+    final generation = ++_checkGeneration;
+    try {
+      final ids = _hasStore && _configured.isNotEmpty
+          ? await _store.getActiveEntitlements()
+          : const <String>[];
+      if (!mounted || generation != _checkGeneration) return;
+      final hadAccess = _entitled;
+      setState(() {
+        _entitled = ids.any(_configured.contains);
+        _checking = false;
+      });
+      _accessChanged(hadAccess);
+    } on PlatformException {
+      _verificationFailed(generation);
+    } on MissingPluginException {
+      _verificationFailed(generation);
+    }
+  }
+
+  void _verificationFailed(int generation) {
+    if (!mounted || generation != _checkGeneration) return;
+    final hadAccess = _entitled;
+    setState(() {
+      _entitled = false;
+      _checking = false;
+      _message = _StoreMessage.unavailable;
+    });
+    _accessChanged(hadAccess);
+  }
+
+  void _accessChanged(bool hadAccess) {
+    if (_entitled) {
+      if (_waitingForPurchase) {
+        _waitingForPurchase = false;
+        widget.onEvent?.call('purchase_completed');
+      }
+      return;
+    }
+    if (!_recordedWall) {
+      _recordedWall = true;
+      widget.onEvent?.call('paywall_viewed');
+    }
+    if (hadAccess) {
+      widget.onAccessLost?.call();
+      unawaited(_prepare());
+    }
+  }
+
+  bool _correctProduct(StoreProductInfo product) {
+    if (product.id.isEmpty || product.displayPrice.isEmpty) return false;
+    if (product.id == _lifetime) return product.productType == 'nonConsumable';
+    return product.productType == 'subscription' &&
+        product.periodValue == 1 &&
+        ((product.id == _monthly && product.periodUnit == 'month') ||
+            (product.id == _yearly && product.periodUnit == 'year'));
+  }
+
+  Future<void> _prepare() async {
+    await _refresh();
+    if (!mounted || _entitled) return;
+    await _perform(() async {
+      final products = _hasStore && _configured.isNotEmpty
+          ? await _store.fetchProducts(_configured.toList())
+          : const <StoreProductInfo>[];
+      if (!mounted) return;
+      final eligible = products.where(_correctProduct).toList()
+        ..sort((a, b) =>
+            _candidates.indexOf(a.id).compareTo(_candidates.indexOf(b.id)));
+      setState(() {
+        _products = eligible;
+        _message = eligible.isEmpty ? _StoreMessage.unavailable : null;
+      });
+    });
+  }
+
+  Future<void> _perform(Future<void> Function() action) async {
+    if (_busy || !mounted) return;
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      await action();
+    } on PlatformException {
+      _show(_StoreMessage.error);
+    } on MissingPluginException {
+      _show(_StoreMessage.unavailable);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _show(_StoreMessage message) {
+    if (mounted) setState(() => _message = message);
+  }
+
+  Future<void> _purchase(StoreProductInfo product) => _perform(() async {
+        widget.onEvent?.call('purchase_started');
+        switch (await _store.purchase(product.id)) {
+          case StorePurchaseStatus.purchased:
+            _waitingForPurchase = true;
+            await _refresh();
+            if (!_entitled) _show(_StoreMessage.pending);
+          case StorePurchaseStatus.pending:
+            _waitingForPurchase = true;
+            _show(_StoreMessage.pending);
+          case StorePurchaseStatus.cancelled:
+            break;
+          case StorePurchaseStatus.failed:
+          case StorePurchaseStatus.unverified:
+            _show(_StoreMessage.error);
+        }
+      });
+
+  Future<void> _restore() => _perform(() async {
+        await _store.restorePurchases();
+        await _refresh();
+        if (!_entitled && _message == null) _show(_StoreMessage.restoredNone);
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    if (_entitled) return widget.child;
+    final l10n = AppLocalizations.of(context);
+    final theme = CupertinoTheme.of(context);
+    final message = switch (_message) {
+      _StoreMessage.unavailable => l10n.paywallUnavailable,
+      _StoreMessage.error => l10n.paywallError,
+      _StoreMessage.pending => l10n.paywallPending,
+      _StoreMessage.restoredNone => l10n.paywallRestoredNone,
+      null => null,
+    };
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        leading: NailFreeLogo.wordmark(),
+      ),
+      child: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 32),
+              children: [
+                const Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: NailFreeLogo.mark(height: 72),
+                ),
+                const SizedBox(height: 18),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.paywallTitle,
+                    style: theme.textTheme.navLargeTitleTextStyle,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(_practiceFirst
+                    ? l10n.paywallPracticeFirst
+                    : l10n.paywallBenefits),
+                if (widget.planPreview case final preview?) ...[
+                  const SizedBox(height: 18),
+                  preview,
+                ],
+                const SizedBox(height: 24),
+                for (final product in _products)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: CupertinoButton.filled(
+                      onPressed: _busy ? null : () => _purchase(product),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (product.displayName.isNotEmpty)
+                            Text(product.displayName,
+                                textAlign: TextAlign.center),
+                          Text(
+                            switch (product.periodUnit) {
+                              'month' =>
+                                l10n.paywallMonthly(product.displayPrice),
+                              'year' =>
+                                l10n.paywallYearly(product.displayPrice),
+                              _ => l10n.paywallLifetime(product.displayPrice),
+                            },
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (_products.any((product) => product.periodUnit != null))
+                  Text(l10n.paywallBilling),
+                if (_busy || _checking)
+                  const Padding(
+                    padding: EdgeInsets.all(14),
+                    child: CupertinoActivityIndicator(),
+                  ),
+                if (message != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Semantics(liveRegion: true, child: Text(message)),
+                  ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    if (_hasStore) ...[
+                      CupertinoButton(
+                        onPressed: _busy ? null : _restore,
+                        child: Text(l10n.restorePurchases),
+                      ),
+                      CupertinoButton(
+                        onPressed: _busy
+                            ? null
+                            : () => _perform(_store.manageSubscriptions),
+                        child: Text(l10n.paywallManage),
+                      ),
+                      CupertinoButton(
+                        onPressed: _busy
+                            ? null
+                            : () => _perform(_store.openStandardTerms),
+                        child: Text(l10n.paywallTerms),
+                      ),
+                    ],
+                    if (_hasStore && _products.isEmpty && !_checking)
+                      CupertinoButton(
+                        onPressed: _busy ? null : _prepare,
+                        child: Text(l10n.paywallRetry),
+                      ),
+                    CupertinoButton(
+                      onPressed: widget.onPrivacy,
+                      child: Text(l10n.paywallPrivacy),
+                    ),
+                    CupertinoButton(
+                      onPressed: widget.onSafety,
+                      child: Text(l10n.paywallSafety),
+                    ),
+                    if (widget.onPreview case final onPreview?)
+                      CupertinoButton(
+                        onPressed: onPreview,
+                        child: Text(l10n.paywallPreview),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

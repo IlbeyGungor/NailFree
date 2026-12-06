@@ -1,36 +1,72 @@
 {
-  "identifier" : "F1A2B3C4-0001-4000-8000-000000000001",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
+  "identifier": "F1A2B3C4-0001-4000-8000-000000000001",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
     {
-      "displayPrice" : "19.99",
-      "familyShareable" : true,
-      "internalID" : "PRO_LIFETIME_001",
-      "localizations" : [
+      "id": "220001",
+      "localizations": [
         {
-          "description" : "Unlock all Pro offline features forever.",
-          "displayName" : "Pro Lifetime",
-          "locale" : "en_US"
+          "name": "NailFree Premium",
+          "locale": "en_US",
+          "description": "Access to the NailFree program"
         }
       ],
-      "productID" : "pro_lifetime",
-      "referenceName" : "Pro Lifetime",
-      "type" : "NonConsumable"
+      "name": "NailFree Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "220002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Full access to the NailFree program and tools.",
+              "displayName": "NailFree Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "local.nailfree.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "NailFree Monthly",
+          "subscriptionGroupID": "220001",
+          "type": "RecurringSubscription",
+          "winBackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "220003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Full access to the NailFree program and tools.",
+              "displayName": "NailFree Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "local.nailfree.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "NailFree Yearly",
+          "subscriptionGroupID": "220001",
+          "type": "RecurringSubscription",
+          "winBackOffers": []
+        }
+      ]
     }
   ],
-  "settings" : {
-    "_failTransactionsEnabled" : false,
-    "_storeKitErrors" : [
-
-    ]
-  },
-  "subscriptionGroups" : [
-
-  ],
-  "version" : {
-    "major" : 4,
-    "minor" : 0
+  "version": {
+    "major": 4,
+    "minor": 0
   }
 }

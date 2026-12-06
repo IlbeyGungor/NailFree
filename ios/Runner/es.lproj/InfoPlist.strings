@@ -1,1 +1,3 @@
 "NSAlarmKitUsageDescription" = "Permite que la app programe alarmas del sistema y temporizadores fiables.";
+"NSCameraUsageDescription" = "Toma una foto privada para tu diario de progreso.";
+"NSPhotoLibraryUsageDescription" = "Elige una foto para tu diario privado de progreso.";

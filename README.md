@@ -1,23 +1,40 @@
-# Flutter iOS Starter
+# NailFree — Stop Nail Biting
 
-Offline-first, modern iOS 26 Cupertino Flutter template with:
-- **Architecture:** Riverpod + Drift (SQLite) + SharedPreferences + GoRouter
-- **Design:** Modern iOS 26 Cupertino / Liquid Glass aesthetics (Light & Dark mode)
-- **Native iOS:** iOS 26 `AlarmKit` bridge with iOS 17–25 `UNUserNotificationCenter` fallback + `StoreKit 2`
-- **Localization:** English (`en`), German (`de`), Spanish (`es`), French (`fr`), Turkish (`tr`)
-- **QA & CI:** `scripts/check_l10n.py`, `flutter analyze`, `flutter test`, and GitHub Actions CI
+NailFree is an iOS-first Flutter app for adults to notice nail biting, practice
+comfortable alternatives and privately record their progress. It uses a
+five-language questionnaire, an offline personalized plan, StoreKit 2 access,
+and a protected local photo journal.
 
-## Mac Quick Start
-When starting from this template on your Mac, run `flutter create --platforms=ios .` once to generate `ios/Runner.xcodeproj` for your Bundle ID (while keeping `AlarmKitBridge.swift`, `StoreKit2Bridge.swift`, `AppDelegate.swift`, `Info.plist`, `PrivacyInfo.xcprivacy`, `Products.storekit`, and `*.lproj/InfoPlist.strings`):
+## Set up and verify
 
-```bash
-git clone https://github.com/IlbeyGungor/flutter-ios-starter.git
-cd flutter-ios-starter
+In the managed Linux workspace, run `bash scripts/setup_cloud_env.sh` from the
+repository. It installs or reuses the workspace Flutter SDK, fetches packages,
+generates localizations and Drift code, then runs the quality gate. Set
+`NAILFREE_TOOLCHAIN_ROOT` to reuse an SDK directory on another cloud machine.
+
+With Flutter already available:
+
+```sh
 flutter pub get
 flutter gen-l10n
-dart run build_runner build --delete-conflicting-outputs
-flutter analyze
-flutter test
-flutter run
+dart run build_runner build
+bash scripts/verify.sh
 ```
-See [AGENTS.md](AGENTS.md) for the agent & skill architecture and [docs/MAC_SIMULATOR_CHECKLIST.md](docs/MAC_SIMULATOR_CHECKLIST.md) for iOS Simulator verification.
+
+For iOS, use macOS with Xcode 26 and CocoaPods. Fetch packages, then open
+`ios/Runner.xcworkspace`. The `NailFreeStoreKit` scheme uses a local fixture
+that can be exercised without real purchases. See
+[Monetization](docs/MONETIZATION.md) for SDK settings, fixture IDs and
+production configuration. Runner and its widget extension need matching
+signing configuration.
+
+## Product and verification records
+
+- [Build log](docs/BUILD_LOG.md)
+- [Product research](docs/PRODUCT_RESEARCH.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Personalization and evidence](docs/PERSONALIZATION_AND_EVIDENCE.md)
+- [Photo processing and privacy](docs/PHOTO_PROCESSING.md)
+- [Growth configuration](docs/GROWTH_CONFIGURATION.md)
+- [App Store metadata draft](docs/APP_STORE_METADATA.md)
+- [Mac and device checklist](docs/MAC_SIMULATOR_CHECKLIST.md)

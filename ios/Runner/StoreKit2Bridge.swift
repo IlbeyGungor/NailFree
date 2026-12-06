@@ -1,125 +1,139 @@
 import Flutter
 import Foundation
 import StoreKit
+import UIKit
 
-/// Bridges Flutter MethodChannel `com.app.storekit2/methods` to StoreKit 2 (iOS 17+).
+@MainActor
 final class StoreKit2Bridge: NSObject {
     static let channelName = "com.app.storekit2/methods"
 
     private static let shared = StoreKit2Bridge()
+    private var channel: FlutterMethodChannel?
     private var updatesTask: Task<Void, Never>?
 
     static func register(with messenger: FlutterBinaryMessenger) {
         let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
+        shared.channel = channel
+        channel.setMethodCallHandler { call, result in
+            Task { @MainActor in
+                await shared.handle(call, result: result)
+            }
+        }
         shared.startTransactionUpdatesListener()
-        channel.setMethodCallHandler(shared.handle)
     }
 
     private func startTransactionUpdatesListener() {
         guard updatesTask == nil else { return }
-        updatesTask = Task.detached(priority: .background) {
+        updatesTask = Task { [weak self] in
             for await verification in Transaction.updates {
-                if case .verified(let transaction) = verification {
+                guard case .verified(let transaction) = verification else { continue }
+                await transaction.finish()
+                self?.channel?.invokeMethod("entitlementsChanged", arguments: nil)
+            }
+        }
+    }
+
+    private func activeEntitlements() async -> [String] {
+        var ids = Set<String>()
+        // StoreKit includes auto-renewables in subscribed or grace-period state.
+        // Expiration alone could incorrectly remove access during billing grace.
+        for await entitlement in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = entitlement,
+                  transaction.revocationDate == nil,
+                  !transaction.isUpgraded else { continue }
+            if transaction.productType == .autoRenewable || transaction.productType == .nonConsumable {
+                ids.insert(transaction.productID)
+            }
+        }
+        return ids.sorted()
+    }
+
+    private func activeScene() throws -> UIWindowScene {
+        guard let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }) else {
+            throw BridgeError.noActiveScene
+        }
+        return scene
+    }
+
+    private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) async {
+        let args = call.arguments as? [String: Any]
+        do {
+            switch call.method {
+            case "fetchProducts":
+                guard let ids = args?["productIds"] as? [String] else {
+                    throw BridgeError.invalidArguments
+                }
+                let products = try await Product.products(for: ids)
+                result(products.map { product -> [String: Any] in
+                    var payload: [String: Any] = [
+                        "id": product.id,
+                        "displayName": product.displayName,
+                        "description": product.description,
+                        "displayPrice": product.displayPrice
+                    ]
+                    if product.type == .autoRenewable, let period = product.subscription?.subscriptionPeriod {
+                        payload["productType"] = "subscription"
+                        payload["periodValue"] = period.value
+                        payload["periodUnit"] = period.unit == .month ? "month" :
+                            period.unit == .year ? "year" : "other"
+                    } else if product.type == .nonConsumable {
+                        payload["productType"] = "nonConsumable"
+                    }
+                    return payload
+                })
+            case "purchase":
+                guard let id = args?["productId"] as? String else {
+                    throw BridgeError.invalidArguments
+                }
+                guard let product = try await Product.products(for: [id]).first,
+                      product.type == .nonConsumable || product.type == .autoRenewable else {
+                    result("failed")
+                    return
+                }
+                switch try await product.purchase() {
+                case .success(.verified(let transaction)):
                     await transaction.finish()
+                    channel?.invokeMethod("entitlementsChanged", arguments: nil)
+                    result("purchased")
+                case .success(.unverified):
+                    result("unverified")
+                case .pending:
+                    result("pending")
+                case .userCancelled:
+                    result("cancelled")
+                @unknown default:
+                    result("failed")
                 }
+            case "getActiveEntitlements":
+                result(await activeEntitlements())
+            case "restorePurchases":
+                try await AppStore.sync()
+                result(await activeEntitlements())
+            case "manageSubscriptions":
+                try await AppStore.showManageSubscriptions(in: activeScene())
+                result(nil)
+            case "requestReview":
+                AppStore.requestReview(in: try activeScene())
+                result(nil)
+            case "openStandardTerms":
+                guard let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"),
+                      await UIApplication.shared.open(terms) else {
+                    throw BridgeError.termsUnavailable
+                }
+                result(nil)
+            default:
+                result(FlutterMethodNotImplemented)
             }
+        } catch {
+            result(FlutterError(code: "STOREKIT_ERROR", message: error.localizedDescription, details: nil))
         }
     }
+}
 
-    private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-        switch call.method {
-        case "fetchProducts":
-            guard let args = call.arguments as? [String: Any],
-                  let ids = args["productIds"] as? [String] else {
-                result(FlutterError(code: "INVALID_ARGS", message: "Missing productIds", details: nil))
-                return
-            }
-            Task {
-                do {
-                    let products = try await Product.products(for: ids)
-                    let payload = products.map { product -> [String: Any] in
-                        [
-                            "id": product.id,
-                            "displayName": product.displayName,
-                            "description": product.description,
-                            "displayPrice": product.displayPrice
-                        ]
-                    }
-                    await MainActor.run { result(payload) }
-                } catch {
-                    await MainActor.run {
-                        result(FlutterError(code: "STOREKIT_FETCH_ERROR", message: error.localizedDescription, details: nil))
-                    }
-                }
-            }
-
-        case "purchase":
-            guard let args = call.arguments as? [String: Any],
-                  let productId = args["productId"] as? String else {
-                result(FlutterError(code: "INVALID_ARGS", message: "Missing productId", details: nil))
-                return
-            }
-            Task {
-                do {
-                    guard let product = try await Product.products(for: [productId]).first else {
-                        await MainActor.run { result("failed") }
-                        return
-                    }
-                    let purchaseResult = try await product.purchase()
-                    switch purchaseResult {
-                    case .success(let verification):
-                        switch verification {
-                        case .verified(let transaction):
-                            await transaction.finish()
-                            await MainActor.run { result("purchased") }
-                        case .unverified:
-                            await MainActor.run { result("unverified") }
-                        }
-                    case .pending:
-                        await MainActor.run { result("pending") }
-                    case .userCancelled:
-                        await MainActor.run { result("cancelled") }
-                    @unknown default:
-                        await MainActor.run { result("failed") }
-                    }
-                } catch {
-                    await MainActor.run {
-                        result(FlutterError(code: "STOREKIT_PURCHASE_ERROR", message: error.localizedDescription, details: nil))
-                    }
-                }
-            }
-
-        case "getActiveEntitlements":
-            Task {
-                var activeIds: [String] = []
-                for await entitlement in Transaction.currentEntitlements {
-                    if case .verified(let transaction) = entitlement {
-                        activeIds.append(transaction.productID)
-                    }
-                }
-                await MainActor.run { result(activeIds) }
-            }
-
-        case "restorePurchases":
-            Task {
-                do {
-                    try await AppStore.sync()
-                    var activeIds: [String] = []
-                    for await entitlement in Transaction.currentEntitlements {
-                        if case .verified(let transaction) = entitlement {
-                            activeIds.append(transaction.productID)
-                        }
-                    }
-                    await MainActor.run { result(activeIds) }
-                } catch {
-                    await MainActor.run {
-                        result(FlutterError(code: "STOREKIT_RESTORE_ERROR", message: error.localizedDescription, details: nil))
-                    }
-                }
-            }
-
-        default:
-            result(FlutterMethodNotImplemented)
-        }
-    }
+private enum BridgeError: LocalizedError {
+    case invalidArguments
+    case noActiveScene
+    case termsUnavailable
 }
