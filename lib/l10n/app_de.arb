@@ -32,8 +32,8 @@
   "shareAction": "Teilen",
   "exportData": "Meine Verlaufsdaten exportieren",
   "previewPlan": "Meinen Plan ansehen",
-  "paywallTitle": "Dein persönlicher NailFree-Plan ist bereit.",
-  "paywallBenefits": "Schalte deinen Tagesplan, Soforthilfe, private Fotovergleiche, die Handübersicht, Aufgaben und Auswertungen frei.",
+  "paywallTitle": "Dein persönlicher Plan ist bereit",
+  "paywallBenefits": "Entwickle neue Gewohnheiten mit kurzen täglichen Übungen, Hilfe bei Bedarf und privaten Fortschrittsfotos.",
   "paywallMonthly": "{price} pro Monat",
   "paywallYearly": "{price} pro Jahr",
   "paywallLifetime": "Einmaliger Kauf · {price}",
@@ -371,5 +371,9 @@
   "milestoneShare": "Meilensteinkarte teilen",
   "milestoneError": "Die Karte konnte nicht geteilt werden. Versuche es erneut.",
   "journeyGoalDays": "{count}-Tage-Ziel",
-  "paywallPracticeFirst": "Übe eine andere Reaktion, wenn du sie brauchst. Premium umfasst Drang-SOS, deinen Tagesplan, persönliche Einblicke, Challenges, private Fotovergleiche und die Handkarte."
+  "paywallPracticeFirst": "Übe eine andere Reaktion, wenn du sie brauchst. Premium umfasst Drang-SOS, deinen Tagesplan, persönliche Einblicke, Challenges, private Fotovergleiche und die Handkarte.",
+  "paywallMonthlyPlan": "Monatlich",
+  "paywallYearlyPlan": "Jährlich",
+  "paywallLifetimePlan": "Lebenslang",
+  "paywallContinue": "Mit gewähltem Plan fortfahren"
 }

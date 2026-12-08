@@ -32,8 +32,8 @@
   "shareAction": "Compartir",
   "exportData": "Exportar mis datos de seguimiento",
   "previewPlan": "Revisar mi plan",
-  "paywallTitle": "Tu plan personalizado de NailFree está listo.",
-  "paywallBenefits": "Desbloquea tu plan diario, la ayuda inmediata, las comparaciones de fotos privadas, el mapa de manos, los retos y las estadísticas.",
+  "paywallTitle": "Tu plan personal está listo",
+  "paywallBenefits": "Crea nuevos hábitos con ejercicios diarios breves, ayuda cuando la necesites y fotos privadas de tu progreso.",
   "paywallMonthly": "{price} al mes",
   "paywallYearly": "{price} al año",
   "paywallLifetime": "Compra única · {price}",
@@ -371,5 +371,9 @@
   "milestoneShare": "Compartir tarjeta de logro",
   "milestoneError": "No se pudo compartir la tarjeta. Inténtalo de nuevo.",
   "journeyGoalDays": "Meta de {count} días",
-  "paywallPracticeFirst": "Practica otra respuesta cuando la necesites. Premium incluye el SOS, tu plan diario, estadísticas personales, retos, comparaciones privadas de fotos y el mapa de manos."
+  "paywallPracticeFirst": "Practica otra respuesta cuando la necesites. Premium incluye el SOS, tu plan diario, estadísticas personales, retos, comparaciones privadas de fotos y el mapa de manos.",
+  "paywallMonthlyPlan": "Mensual",
+  "paywallYearlyPlan": "Anual",
+  "paywallLifetimePlan": "De por vida",
+  "paywallContinue": "Continuar con el plan elegido"
 }

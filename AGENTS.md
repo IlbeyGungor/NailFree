@@ -52,3 +52,7 @@ Reusable prompt definitions for these agents are stored in `.antigravity/agents/
 ```bash
 bash scripts/verify.sh
 ```
+
+## NailFree GitHub Delivery
+
+After completing and verifying changes to NailFree, commit the relevant files and push to the `main` branch at `https://github.com/IlbeyGungor/NailFree.git`. Check the remote URL before pushing. Use a normal fast-forward push and preserve unrelated changes. Confirm successful delivery briefly in the final response.

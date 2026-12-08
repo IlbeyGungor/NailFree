@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/nailfree_logo.dart';
+import '../../app/theme.dart';
 import '../../core/iap/storekit_service.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -62,6 +63,7 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
   int _checkGeneration = 0;
   _StoreMessage? _message;
   List<StoreProductInfo> _products = const [];
+  String? _selectedProductId;
   bool get _hasStore => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
   @override
@@ -261,6 +263,17 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
         !_busy &&
         (_message == _StoreMessage.unavailable ||
             _message == _StoreMessage.error);
+    final selected = _products
+            .where((product) => product.id == _selectedProductId)
+            .firstOrNull ??
+        _products.firstOrNull;
+    final surface =
+        CupertinoDynamicColor.resolve(AppTheme.glassSurface, context);
+    final border = CupertinoDynamicColor.resolve(AppTheme.glassBorder, context);
+    final secondary = CupertinoDynamicColor.resolve(
+      CupertinoColors.secondaryLabel,
+      context,
+    );
     return CupertinoPageScaffold(
       navigationBar: const CupertinoNavigationBar(
         leading: NailFreeLogo.wordmark(),
@@ -274,61 +287,151 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
               children: [
                 const Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: NailFreeLogo.mark(height: 72),
+                  child: NailFreeLogo.mark(height: 48),
                 ),
                 const SizedBox(height: 18),
                 Semantics(
                   header: true,
                   child: Text(
                     l10n.paywallTitle,
-                    style: theme.textTheme.navLargeTitleTextStyle,
+                    style: theme.textTheme.navLargeTitleTextStyle.copyWith(
+                      fontSize: 32,
+                      height: 1.12,
+                      letterSpacing: -0.6,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(_practiceFirst
-                    ? l10n.paywallPracticeFirst
-                    : l10n.paywallBenefits),
-                if (widget.planPreview case final preview?) ...[
-                  const SizedBox(height: 18),
-                  preview,
-                ],
-                if (widget.onPreview case final onPreview?)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: CupertinoButton(
-                      padding: EdgeInsets.zero,
-                      onPressed: onPreview,
-                      child: Text(l10n.previewPlan),
+                Text(
+                  _practiceFirst
+                      ? l10n.paywallPracticeFirst
+                      : l10n.paywallBenefits,
+                  style: TextStyle(color: secondary, fontSize: 16, height: 1.4),
+                ),
+                if (widget.planPreview != null || widget.onPreview != null) ...[
+                  const SizedBox(height: 20),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: surface,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                  ),
-                const SizedBox(height: 24),
-                for (final product in _products)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: CupertinoButton.filled(
-                      onPressed: _busy ? null : () => _purchase(product),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          if (product.displayName.isNotEmpty)
-                            Text(product.displayName,
-                                textAlign: TextAlign.center),
-                          Text(
-                            switch (product.periodUnit) {
-                              'month' =>
-                                l10n.paywallMonthly(product.displayPrice),
-                              'year' =>
-                                l10n.paywallYearly(product.displayPrice),
-                              _ => l10n.paywallLifetime(product.displayPrice),
-                            },
-                            textAlign: TextAlign.center,
-                          ),
+                          if (widget.planPreview case final preview?) preview,
+                          if (widget.onPreview case final onPreview?)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: CupertinoButton(
+                                padding: EdgeInsets.zero,
+                                onPressed: onPreview,
+                                child: Text(l10n.previewPlan),
+                              ),
+                            ),
                         ],
                       ),
                     ),
                   ),
-                if (_products.any((product) => product.periodUnit != null))
-                  Text(l10n.paywallBilling),
+                ],
+                const SizedBox(height: 22),
+                for (final product in _products)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Semantics(
+                      selected: product.id == selected?.id,
+                      inMutuallyExclusiveGroup: true,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: product.id == selected?.id ? surface : null,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: product.id == selected?.id
+                                ? theme.primaryColor
+                                : border,
+                            width: product.id == selected?.id ? 1.5 : 1,
+                          ),
+                        ),
+                        child: CupertinoButton(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 13,
+                          ),
+                          onPressed: _busy
+                              ? null
+                              : () {
+                                  setState(
+                                      () => _selectedProductId = product.id);
+                                },
+                          child: Row(
+                            children: [
+                              Icon(
+                                product.id == selected?.id
+                                    ? CupertinoIcons.check_mark_circled_solid
+                                    : CupertinoIcons.circle,
+                                size: 23,
+                                color: product.id == selected?.id
+                                    ? theme.primaryColor
+                                    : secondary,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      switch (product.periodUnit) {
+                                        'month' => l10n.paywallMonthlyPlan,
+                                        'year' => l10n.paywallYearlyPlan,
+                                        _ => l10n.paywallLifetimePlan,
+                                      },
+                                      style: theme.textTheme.textStyle.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      switch (product.periodUnit) {
+                                        'month' => l10n.paywallMonthly(
+                                            product.displayPrice),
+                                        'year' => l10n.paywallYearly(
+                                            product.displayPrice),
+                                        _ => l10n.paywallLifetime(
+                                            product.displayPrice),
+                                      },
+                                      style: TextStyle(
+                                          color: secondary, fontSize: 14),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (selected != null) ...[
+                  const SizedBox(height: 6),
+                  CupertinoButton.filled(
+                    borderRadius: BorderRadius.circular(16),
+                    onPressed:
+                        _busy || _checking ? null : () => _purchase(selected),
+                    child: Text(
+                      l10n.paywallContinue,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  if (selected.periodUnit != null)
+                    Text(
+                      l10n.paywallBilling,
+                      style: TextStyle(
+                          color: secondary, fontSize: 13, height: 1.4),
+                    ),
+                ],
                 if (_busy || _checking)
                   const Padding(
                     padding: EdgeInsets.all(14),

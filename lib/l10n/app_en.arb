@@ -133,11 +133,11 @@
   "@previewPlan": {
     "description": "previewPlan"
   },
-  "paywallTitle": "Your personalized NailFree journey is ready.",
+  "paywallTitle": "Your personal plan is ready",
   "@paywallTitle": {
     "description": "NailFree paywall: Title"
   },
-  "paywallBenefits": "Unlock your daily plan, Urge SOS, private photo comparisons, the hand map, challenges, and insights.",
+  "paywallBenefits": "Build new habits with short daily exercises, on-demand support and private progress photos.",
   "@paywallBenefits": {
     "description": "NailFree paywall: Benefits"
   },
@@ -1614,5 +1614,9 @@
   "paywallPracticeFirst": "Practice a different response when you need it. Premium includes Urge SOS, your daily plan, personal insights, challenges, private photo comparisons and the hand map.",
   "@paywallPracticeFirst": {
     "description": "Optional practice-first premium benefits copy."
-  }
+  },
+  "paywallMonthlyPlan": "Monthly",
+  "paywallYearlyPlan": "Yearly",
+  "paywallLifetimePlan": "Lifetime",
+  "paywallContinue": "Continue with selected plan"
 }

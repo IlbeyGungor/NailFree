@@ -32,8 +32,8 @@
   "shareAction": "Paylaş",
   "exportData": "Takip verilerimi dışa aktar",
   "previewPlan": "Planımı incele",
-  "paywallTitle": "Kişisel NailFree yolculuğun hazır.",
-  "paywallBenefits": "Günlük planına, anlık desteğe, özel fotoğraf karşılaştırmalarına, el haritasına, hedeflere ve istatistiklere eriş.",
+  "paywallTitle": "Kişisel planın hazır",
+  "paywallBenefits": "Kısa günlük egzersizler, ihtiyaç anında destek ve özel ilerleme fotoğraflarıyla yeni alışkanlıklar edin.",
   "paywallMonthly": "Ayda {price}",
   "paywallYearly": "Yılda {price}",
   "paywallLifetime": "Tek seferlik satın alma · {price}",
@@ -371,5 +371,9 @@
   "milestoneShare": "İlerleme kartını paylaş",
   "milestoneError": "Kart paylaşılamadı. Tekrar dene.",
   "journeyGoalDays": "{count} günlük hedef",
-  "paywallPracticeFirst": "İhtiyaç duyduğunda farklı bir tepkiyi dene. Premium; Dürtü SOS, günlük plan, kişisel istatistikler, hedefler, özel fotoğraf karşılaştırmaları ve el haritasını içerir."
+  "paywallPracticeFirst": "İhtiyaç duyduğunda farklı bir tepkiyi dene. Premium; Dürtü SOS, günlük plan, kişisel istatistikler, hedefler, özel fotoğraf karşılaştırmaları ve el haritasını içerir.",
+  "paywallMonthlyPlan": "Aylık",
+  "paywallYearlyPlan": "Yıllık",
+  "paywallLifetimePlan": "Ömür boyu",
+  "paywallContinue": "Seçili planla devam et"
 }
