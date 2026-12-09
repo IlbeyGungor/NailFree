@@ -15,6 +15,7 @@ void main() {
     required NailFreeQuiz quiz,
     Locale locale = const Locale('en'),
     ValueChanged<String>? onEvent,
+    bool educationOnly = false,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     await quiz.save(preferences);
@@ -31,6 +32,7 @@ void main() {
           preferences: preferences,
           onPlanReady: () {},
           onEvent: onEvent,
+          educationOnly: educationOnly,
         ),
       ),
     );
@@ -38,16 +40,19 @@ void main() {
     return preferences;
   }
 
-  testWidgets('skipping the estimate bypasses the weekly card', (tester) async {
-    final preferences = await openQuiz(tester, quiz: NailFreeQuiz(step: 9));
-    await tester.tap(find.text('Skip'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('What have you tried before?'), findsOneWidget);
-    expect(NailFreeQuiz.load(preferences).step, 11);
+  test('default onboarding has seven questions and retains the legacy flow',
+      () {
+    final quiz = NailFreeQuiz();
+    expect(quiz.visibleSteps, [0, 1, 4, 5, 6, 7, 12, 14, 15, 17, 20]);
+    expect(quiz.visibleSteps.where(quizQuestions.containsKey), hasLength(7));
+    expect(quiz.legacySteps, isNot(contains(10)));
+    quiz.answers['episodes'] = ['5'];
+    expect(quiz.legacySteps, contains(10));
+    expect(quiz.weeklyEpisodeRange, (35, 35));
   });
 
-  testWidgets('saved daily estimate produces weekly figure', (tester) async {
+  testWidgets('a saved legacy step resumes at the next visible question',
+      (tester) async {
     final preferences = await openQuiz(
       tester,
       quiz: NailFreeQuiz(step: 9, answers: {
@@ -56,8 +61,7 @@ void main() {
     );
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-
-    expect(find.text('35'), findsOneWidget);
+    expect(NailFreeQuiz.load(preferences).step, 14);
     expect(NailFreeQuiz.load(preferences).answers['episodes'], ['5']);
   });
 
@@ -72,7 +76,13 @@ void main() {
       quiz: NailFreeQuiz(step: 13),
       locale: const Locale('tr'),
       onEvent: events.add,
+      educationOnly: true,
     );
+    for (var index = 0; index < 2; index++) {
+      final next = find.text('Devam et');
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+    }
     final slider = tester.widget<CupertinoSlider>(find.byType(CupertinoSlider));
     slider.onChanged!(3);
     await tester.pumpAndSettle();
@@ -86,10 +96,16 @@ void main() {
       (tester) async {
     final semantics = tester.ensureSemantics();
     try {
-      final preferences = await openQuiz(tester, quiz: NailFreeQuiz(step: 6));
+      final preferences = await openQuiz(tester,
+          quiz: NailFreeQuiz(step: 6, answers: {
+            'fingers': ['all']
+          }));
       await tester.tap(find.bySemanticsLabel('Left hand, Thumb'));
       await tester.pumpAndSettle();
-      expect(NailFreeQuiz.load(preferences).answers['fingers'], ['left_thumb']);
+      final fingers = NailFreeQuiz.load(preferences).answers['fingers'];
+      expect(fingers, hasLength(9));
+      expect(fingers, isNot(contains('left_thumb')));
+      expect(fingers, contains('right_thumb'));
     } finally {
       semantics.dispose();
     }

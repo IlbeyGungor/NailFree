@@ -375,5 +375,10 @@
   "paywallMonthlyPlan": "Monatlich",
   "paywallYearlyPlan": "Jährlich",
   "paywallLifetimePlan": "Lebenslang",
-  "paywallContinue": "Mit gewähltem Plan fortfahren"
+  "paywallContinue": "Mit gewähltem Plan fortfahren",
+  "journeyTrackFinger": "Diesen Finger verfolgen",
+  "journeyLearnMore": "Mehr über Nägelkauen erfahren",
+  "settingsPreferences": "Einstellungen",
+  "settingsSubscription": "Abonnement",
+  "settingsSupport": "Datenschutz und Hilfe"
 }

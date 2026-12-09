@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/nailfree_logo.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../program/program.dart';
 import '../domain/quiz.dart';
 import '../domain/quiz_copy.dart';
@@ -21,6 +22,7 @@ class NailFreeOnboardingScreen extends StatefulWidget {
     this.onSettings,
     this.onEvent,
     this.previewOnly = false,
+    this.educationOnly = false,
     super.key,
   });
 
@@ -31,6 +33,7 @@ class NailFreeOnboardingScreen extends StatefulWidget {
   final VoidCallback? onSettings;
   final ValueChanged<String>? onEvent;
   final bool previewOnly;
+  final bool educationOnly;
 
   @override
   State<NailFreeOnboardingScreen> createState() =>
@@ -45,11 +48,16 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
         : quiz.answers['episodes']!.first,
   );
   final scroll = ScrollController();
+  static const _educationSteps = [3, 8, 13];
+  var _educationIndex = 0;
+  bool get _readOnly => widget.previewOnly || widget.educationOnly;
+
   var growthIndex = 0;
   var photoBusy = false;
   var growthInteracted = false;
 
   int get step {
+    if (widget.educationOnly) return _educationSteps[_educationIndex];
     if (widget.previewOnly) return NailFreeQuiz.lastStep;
     final visible = quiz.visibleSteps;
     if (visible.contains(quiz.step)) return quiz.step;
@@ -67,7 +75,7 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
     if (!widget.previewOnly && step == 0) {
       widget.onEvent?.call('onboarding_started');
     }
-    _recordView();
+    if (!widget.educationOnly) _recordView();
   }
 
   @override
@@ -88,6 +96,15 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
   }
 
   Future<void> _navigate(int direction, {bool skip = false}) async {
+    if (widget.educationOnly) {
+      if (_educationIndex == _educationSteps.length - 1) {
+        Navigator.of(context).pop();
+      } else {
+        setState(() => _educationIndex++);
+        if (scroll.hasClients) scroll.jumpTo(0);
+      }
+      return;
+    }
     if (direction > 0) {
       widget.onEvent?.call('onboarding_step_completed');
       if (step == 6 && (quiz.answers['fingers']?.isNotEmpty ?? false)) {
@@ -202,19 +219,20 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
   Widget build(BuildContext context) {
     final question = quizQuestions[step];
     final accent = CupertinoTheme.of(context).primaryColor;
-    final canSkip = question != null || {6, 9, 15, 16}.contains(step);
+    final canSkip =
+        !_readOnly && (question != null || {6, 9, 15, 16}.contains(step));
     final number = NumberFormat.decimalPattern(language);
     final visible = quiz.visibleSteps;
     final position = visible.indexOf(step) + 1;
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: widget.previewOnly
+        middle: _readOnly
             ? const Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: NailFreeLogo.wordmark(),
               )
             : null,
-        leading: step > 0 && !widget.previewOnly
+        leading: step > 0 && !_readOnly
             ? Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -229,7 +247,7 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
                   const NailFreeLogo.wordmark(),
                 ],
               )
-            : widget.previewOnly
+            : _readOnly
                 ? null
                 : const NailFreeLogo.wordmark(),
         trailing: CupertinoButton(
@@ -250,7 +268,7 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!widget.previewOnly)
+                if (!_readOnly)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 10, 24, 0),
                     child: Column(
@@ -325,8 +343,12 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
                     children: [
                       CupertinoButton.filled(
                         onPressed: photoBusy ? null : () => _navigate(1),
-                        child: Text(t(
-                            step == NailFreeQuiz.lastStep ? 'unlock' : 'next')),
+                        child: Text(widget.educationOnly &&
+                                _educationIndex == _educationSteps.length - 1
+                            ? AppLocalizations.of(context).closeAction
+                            : t(step == NailFreeQuiz.lastStep
+                                ? 'unlock'
+                                : 'next')),
                       ),
                       if (canSkip)
                         CupertinoButton(
@@ -401,7 +423,15 @@ class _NailFreeOnboardingScreenState extends State<NailFreeOnboardingScreen> {
           const SizedBox(height: 12),
           HandMap(
             selected: selected,
-            onToggle: (id) => _select('fingers', id, multiple: true),
+            onToggle: (id) {
+              if (selected.contains('all')) {
+                quiz.answers['fingers'] = HandMap.fingerIds.toList();
+              } else if (selected.contains('varies') ||
+                  selected.contains('unsure')) {
+                quiz.answers.remove('fingers');
+              }
+              _select('fingers', id, multiple: true);
+            },
           ),
           for (final id in ['all', 'varies', 'unsure'])
             _option(t(id), selected.contains(id), () => _select('fingers', id)),

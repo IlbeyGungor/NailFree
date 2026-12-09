@@ -30,15 +30,14 @@ Suggested single-variable trials are evidence-card order, usable onboarding leng
 
 ## Onboarding experiment flags
 
-The default build includes the full questionnaire and optional pre-paywall
-photo step. Flags are deterministic per build and can be set independently using
+The default build uses seven questions and an optional hand map. Users can take a baseline photo from the photo journal. Flags are deterministic per build and can be set independently using
 Flutter’s `--dart-define=KEY=true` option.
 
 | Flag | Variant |
 | --- | --- |
-| `NAILFREE_QUIZ_SHORT` | Skips habit duration, habit-loop education, and prior attempts. |
-| `NAILFREE_QUIZ_GROWTH_FIRST` | Swaps the prevalence and growth-reference cards. |
-| `NAILFREE_QUIZ_LATE_PHOTO` | Keeps photos out of onboarding. Users can take or import a first photo from the entitled journal. |
+| `NAILFREE_QUIZ_SHORT=false` | Restores the full questionnaire and optional pre-paywall photo step for testing. |
+| `NAILFREE_QUIZ_GROWTH_FIRST` | Swaps the prevalence and growth-reference cards in the full flow. |
+| `NAILFREE_QUIZ_LATE_PHOTO` | Keeps photos out of the full onboarding flow. Users can take or import a first photo from the entitled journal. |
 
 Saved steps use stable IDs and unavailable steps are bypassed. Progress
 indicators reflect the active path. Configure a separate build or release cohort

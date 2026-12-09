@@ -375,5 +375,10 @@
   "paywallMonthlyPlan": "Mensual",
   "paywallYearlyPlan": "Anual",
   "paywallLifetimePlan": "De por vida",
-  "paywallContinue": "Continuar con el plan elegido"
+  "paywallContinue": "Continuar con el plan elegido",
+  "journeyTrackFinger": "Seguir este dedo",
+  "journeyLearnMore": "Más sobre morderse las uñas",
+  "settingsPreferences": "Preferencias",
+  "settingsSubscription": "Suscripción",
+  "settingsSupport": "Privacidad y ayuda"
 }

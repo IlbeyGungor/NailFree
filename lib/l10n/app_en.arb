@@ -1618,5 +1618,10 @@
   "paywallMonthlyPlan": "Monthly",
   "paywallYearlyPlan": "Yearly",
   "paywallLifetimePlan": "Lifetime",
-  "paywallContinue": "Continue with selected plan"
+  "paywallContinue": "Continue with selected plan",
+  "journeyTrackFinger": "Track this finger",
+  "journeyLearnMore": "Learn about nail biting",
+  "settingsPreferences": "Preferences",
+  "settingsSubscription": "Subscription",
+  "settingsSupport": "Privacy and support"
 }

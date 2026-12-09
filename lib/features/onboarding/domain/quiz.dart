@@ -10,25 +10,40 @@ class NailFreeQuiz {
 
   static const storageKey = 'nailfree.quiz.v1';
   static const lastStep = 20;
-  static const shortened = bool.fromEnvironment('NAILFREE_QUIZ_SHORT');
+  static const shortened =
+      bool.fromEnvironment('NAILFREE_QUIZ_SHORT', defaultValue: true);
   static const growthFirst = bool.fromEnvironment('NAILFREE_QUIZ_GROWTH_FIRST');
   static const latePhoto = bool.fromEnvironment('NAILFREE_QUIZ_LATE_PHOTO');
   static const earlySos = bool.fromEnvironment('NAILFREE_QUIZ_EARLY_SOS');
   static const activityFirst =
       bool.fromEnvironment('NAILFREE_PLAN_ACTIVITY_FIRST');
 
-  List<int> get visibleSteps => [
+  static List<int> get shortSteps => [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        if (earlySos) 15,
+        12,
+        14,
+        if (!earlySos) 15,
+        17,
+        20,
+      ];
+
+  List<int> get visibleSteps => shortened ? shortSteps : legacySteps;
+
+  List<int> get legacySteps => [
         for (var index = 0; index <= lastStep; index++)
-          if (!(shortened &&
-                  {2, if (!earlySos) 8, 11, if (earlySos) 15}
-                      .contains(index)) &&
-              !(latePhoto && index == 16) &&
+          if (!(latePhoto && index == 16) &&
               !(index == 10 && weeklyEpisodeRange == null))
             switch (index) {
               3 when growthFirst => 13,
               13 when growthFirst => 3,
               8 when earlySos => 15,
-              15 when earlySos && !shortened => 8,
+              15 when earlySos => 8,
               _ => index,
             },
       ];

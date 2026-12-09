@@ -5,6 +5,7 @@ import '../../core/database/app_database.dart';
 import '../../l10n/app_localizations.dart';
 import '../onboarding/domain/quiz_copy.dart';
 import '../onboarding/presentation/hand_map.dart';
+import '../onboarding/presentation/onboarding_screen.dart';
 import '../photos/photo_journal.dart';
 import 'journey_log.dart';
 import 'journey_ui.dart';
@@ -15,10 +16,7 @@ const journeyContinuationKey = 'nailfree.journey.continuation';
 const _ifThenKey = 'nailfree.journey.ifThen';
 const _fingerTrackingKey = 'nailfree.journey.fingers';
 
-final _fingerIds = [
-  for (final side in ['left', 'right'])
-    for (final finger in HandMap.fingers) '${side}_$finger',
-];
+final _fingerIds = HandMap.fingerIds.toList();
 
 class JourneyToolkitSections extends StatefulWidget {
   const JourneyToolkitSections({
@@ -259,6 +257,19 @@ class _JourneyToolkitSectionsState extends State<JourneyToolkitSections> {
                   Text(l10n.journeyCareTip, style: journeyBodyStyle(context)),
                   const SizedBox(height: 9),
                   Text(l10n.journeyCareHelp, style: journeyBodyStyle(context)),
+                  CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: () => Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) => NailFreeOnboardingScreen(
+                          preferences: widget.preferences,
+                          onPlanReady: () {},
+                          educationOnly: true,
+                        ),
+                      ),
+                    ),
+                    child: Text(l10n.journeyLearnMore),
+                  ),
                 ],
               ),
             ),
@@ -284,42 +295,69 @@ class _JourneyToolkitSectionsState extends State<JourneyToolkitSections> {
             children: [
               HandMap(
                 selected: _trackedFingers,
-                onToggle: (id) => setState(() {
-                  if (!_trackedFingers.remove(id)) _trackedFingers.add(id);
-                  _finger = id;
-                }),
+                activeFinger: finger,
+                onToggle: (id) => setState(() => _finger = id),
               ),
-              const SizedBox(height: 7),
-              CupertinoButton(
-                onPressed: _saving
-                    ? null
-                    : () => _perform(
-                        () => _saveList(_fingerTrackingKey, _trackedFingers)),
-                child: Text(l10n.journeySaveFingerTracking),
-              ),
+              const SizedBox(height: 12),
+              for (final side in ['left', 'right']) ...[
+                Text(quizText(context, side),
+                    style: journeyTitleStyle(context, size: 15)),
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final digit in HandMap.fingers)
+                      CupertinoButton(
+                        key: ValueKey('finger-${side}_$digit'),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        onPressed: () =>
+                            setState(() => _finger = '${side}_$digit'),
+                        child: Semantics(
+                          selected: finger == '${side}_$digit',
+                          child: Text(
+                            quizText(context, digit),
+                            style: TextStyle(
+                              fontWeight: finger == '${side}_$digit'
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              if (finger != null)
+                Row(
+                  children: [
+                    Expanded(child: Text(l10n.journeyTrackFinger)),
+                    CupertinoSwitch(
+                      value: _trackedFingers.contains(finger),
+                      onChanged: _saving
+                          ? null
+                          : (tracked) => _perform(
+                                () async {
+                                  final updated = {..._trackedFingers};
+                                  if (tracked) {
+                                    updated.add(finger);
+                                  } else {
+                                    updated.remove(finger);
+                                  }
+                                  await _saveList(_fingerTrackingKey, updated);
+                                  if (mounted) {
+                                    setState(() => _trackedFingers = updated);
+                                  }
+                                },
+                              ),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),
-        const SizedBox(height: 8),
-        JourneyTile(
-          label: l10n.journeyFinger,
-          subtitle:
-              finger == null ? l10n.journeyPickFinger : _fingerLabel(finger),
-          onPressed: _saving
-              ? null
-              : () async {
-                  final chosen = await chooseJourneyOption(
-                    context,
-                    title: l10n.journeyPickFinger,
-                    options: _fingerIds,
-                    label: _fingerLabel,
-                  );
-                  if (mounted && chosen != null) {
-                    setState(() => _finger = chosen);
-                  }
-                },
-        ),
         if (finger != null) ...[
+          const SizedBox(height: 12),
+          Text(_fingerLabel(finger),
+              style: journeyTitleStyle(context, size: 17)),
           const SizedBox(height: 8),
           Text(
             bites == 0

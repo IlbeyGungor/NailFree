@@ -131,137 +131,219 @@ class _NailFreeSettingsState extends ConsumerState<NailFreeSettings> {
     });
   }
 
+  Future<T?> _choose<T>(
+    String title,
+    Map<T, String> options,
+    T current,
+  ) {
+    final s = AppLocalizations.of(context);
+    return showCupertinoModalPopup<T>(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        title: Text(title),
+        actions: [
+          for (final entry in options.entries)
+            CupertinoActionSheetAction(
+              isDefaultAction: entry.key == current,
+              onPressed: () => Navigator.pop(context, entry.key),
+              child: Text(entry.value),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          child: Text(s.cancelAction),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
     final prefs = ref.watch(preferencesServiceProvider);
     final locale = ref.watch(localeOverrideProvider);
     final brightness = ref.watch(brightnessOverrideProvider);
-    const languages = {
+    final languages = {
+      'system': s.system,
       'en': 'English',
       'de': 'Deutsch',
       'es': 'Español',
       'fr': 'Français',
       'tr': 'Türkçe',
     };
+    final modes = {
+      'system': s.system,
+      'light': s.lightTheme,
+      'dark': s.darkTheme,
+    };
+    final currentLanguage = locale?.languageCode ?? 'system';
+    final currentMode = brightness?.name ?? 'system';
     return CupertinoPageScaffold(
-      navigationBar: CupertinoNavigationBar(middle: Text(s.settings)),
-      child: SafeArea(
-        child: ListView(
-          children: [
-            CupertinoListSection.insetGrouped(
-              header: Text(s.language),
+      child: CustomScrollView(
+        slivers: [
+          CupertinoSliverNavigationBar(largeTitle: Text(s.settings)),
+          SliverSafeArea(
+            top: false,
+            sliver: SliverList.list(
               children: [
-                for (final entry in {null: s.system, ...languages}.entries)
-                  CupertinoListTile(
-                    title: Text(entry.value),
-                    trailing: locale?.languageCode == entry.key
-                        ? const Icon(CupertinoIcons.check_mark)
-                        : null,
-                    onTap: () => _perform(() async {
-                      await prefs.setPreferredLocaleCode(entry.key);
-                      if (mounted) {
-                        ref.read(localeOverrideProvider.notifier).state =
-                            entry.key == null ? null : Locale(entry.key!);
-                      }
-                    }),
-                  ),
-              ],
-            ),
-            CupertinoListSection.insetGrouped(
-              header: Text(s.appearance),
-              children: [
-                for (final entry in {
-                  null: s.system,
-                  Brightness.light: s.lightTheme,
-                  Brightness.dark: s.darkTheme,
-                }.entries)
-                  CupertinoListTile(
-                    title: Text(entry.value),
-                    trailing: entry.key == brightness
-                        ? const Icon(CupertinoIcons.check_mark)
-                        : null,
-                    onTap: () => _perform(() async {
-                      await prefs.setPreferredBrightness(entry.key);
-                      if (mounted) {
-                        ref.read(brightnessOverrideProvider.notifier).state =
-                            entry.key;
-                      }
-                    }),
-                  ),
-              ],
-            ),
-            CupertinoListSection.insetGrouped(
-              children: [
-                CupertinoListTile(
-                  title: Text(s.safety),
-                  onTap: () =>
-                      showNailFreeInformation(context, s.safety, s.safetyText),
-                ),
-                CupertinoListTile(
-                  title: Text(s.privacy),
-                  onTap: () => showNailFreeInformation(
-                      context, s.privacy, s.privacyText),
-                ),
-                if (widget.fullAccess && NailFreeNative.available)
-                  CupertinoListTile(
-                      title: Text(s.dailyReminder), onTap: _reminder),
-                if (NailFreeNative.available)
-                  CupertinoListTile(
-                    title: Text(s.paywallManage),
-                    onTap: () =>
-                        _perform(StoreKitService().manageSubscriptions),
-                  ),
-                if (NailFreeNative.available)
-                  CupertinoListTile(
-                    title: Text(s.exportData),
-                    onTap: () => showNailFreeInformation(
-                      context,
-                      s.exportData,
-                      s.privacyText,
-                      confirm: () => _perform(() async {
-                        final records = await widget.exportRecords();
-                        await shareNailFreeText(
-                            const JsonEncoder.withIndent('  ')
-                                .convert(records));
-                      }),
-                    ),
-                  ),
-                if (widget.fullAccess && NailFreeNative.available)
-                  for (final item in {
-                    s.shareChallenge: s.challengeGuide,
-                    s.shareSupport: s.supportGuide,
-                  }.entries)
+                CupertinoListSection.insetGrouped(
+                  header: Text(s.settingsPreferences),
+                  children: [
                     CupertinoListTile(
-                      title: Text(item.key),
+                      leading: const Icon(CupertinoIcons.globe),
+                      title: Text(s.language),
+                      subtitle: Text(languages[currentLanguage] ?? s.system),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: _busy
+                          ? null
+                          : () async {
+                              final selection = await _choose(
+                                  s.language, languages, currentLanguage);
+                              if (!mounted || selection == null) return;
+                              await _perform(() async {
+                                final code =
+                                    selection == 'system' ? null : selection;
+                                await prefs.setPreferredLocaleCode(code);
+                                if (mounted) {
+                                  ref
+                                          .read(localeOverrideProvider.notifier)
+                                          .state =
+                                      code == null ? null : Locale(code);
+                                }
+                              });
+                            },
+                    ),
+                    CupertinoListTile(
+                      leading: const Icon(CupertinoIcons.moon),
+                      title: Text(s.appearance),
+                      subtitle: Text(modes[currentMode]!),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: _busy
+                          ? null
+                          : () async {
+                              final selection = await _choose(
+                                  s.appearance, modes, currentMode);
+                              if (!mounted || selection == null) return;
+                              await _perform(() async {
+                                final value = switch (selection) {
+                                  'light' => Brightness.light,
+                                  'dark' => Brightness.dark,
+                                  _ => null,
+                                };
+                                await prefs.setPreferredBrightness(value);
+                                if (mounted) {
+                                  ref
+                                      .read(brightnessOverrideProvider.notifier)
+                                      .state = value;
+                                }
+                              });
+                            },
+                    ),
+                  ],
+                ),
+                if (widget.fullAccess && NailFreeNative.available)
+                  CupertinoListSection.insetGrouped(
+                    header: Text(s.dailyReminder),
+                    children: [
+                      CupertinoListTile(
+                        leading: const Icon(CupertinoIcons.bell),
+                        title: Text(s.dailyReminder),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: _busy ? null : _reminder,
+                      ),
+                    ],
+                  ),
+                if (NailFreeNative.available)
+                  CupertinoListSection.insetGrouped(
+                    header: Text(s.settingsSubscription),
+                    children: [
+                      CupertinoListTile(
+                        leading: const Icon(CupertinoIcons.creditcard),
+                        title: Text(s.paywallManage),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: _busy
+                            ? null
+                            : () =>
+                                _perform(StoreKitService().manageSubscriptions),
+                      ),
+                    ],
+                  ),
+                CupertinoListSection.insetGrouped(
+                  header: Text(s.settingsSupport),
+                  children: [
+                    CupertinoListTile(
+                      leading: const Icon(CupertinoIcons.heart),
+                      title: Text(s.safety),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: () => showNailFreeInformation(
+                          context, s.safety, s.safetyText),
+                    ),
+                    CupertinoListTile(
+                      leading: const Icon(CupertinoIcons.lock),
+                      title: Text(s.privacy),
+                      trailing: const CupertinoListTileChevron(),
+                      onTap: () => showNailFreeInformation(
+                          context, s.privacy, s.privacyText),
+                    ),
+                    if (NailFreeNative.available)
+                      CupertinoListTile(
+                        leading: const Icon(CupertinoIcons.square_arrow_up),
+                        title: Text(s.exportData),
+                        trailing: const CupertinoListTileChevron(),
+                        onTap: () => showNailFreeInformation(
+                          context,
+                          s.exportData,
+                          s.privacyText,
+                          confirm: () => _perform(() async {
+                            final records = await widget.exportRecords();
+                            await shareNailFreeText(
+                                const JsonEncoder.withIndent('  ')
+                                    .convert(records));
+                          }),
+                        ),
+                      ),
+                    if (widget.fullAccess && NailFreeNative.available)
+                      for (final item in {
+                        s.shareChallenge: s.challengeGuide,
+                        s.shareSupport: s.supportGuide,
+                      }.entries)
+                        CupertinoListTile(
+                          title: Text(item.key),
+                          onTap: () => showNailFreeInformation(
+                            context,
+                            item.key,
+                            item.value,
+                            confirm: () => _perform(() async {
+                              await shareNailFreeText(item.value);
+                            }),
+                          ),
+                        ),
+                  ],
+                ),
+                CupertinoListSection.insetGrouped(
+                  children: [
+                    CupertinoListTile(
+                      title: Text(s.deleteData,
+                          style: const TextStyle(
+                              color: CupertinoColors.systemRed)),
                       onTap: () => showNailFreeInformation(
                         context,
-                        item.key,
-                        item.value,
+                        s.deleteData,
+                        s.deleteDetail,
+                        confirmLabel: s.deleteData,
                         confirm: () => _perform(() async {
-                          await shareNailFreeText(item.value);
+                          await widget.onDelete();
+                          if (context.mounted) Navigator.pop(context);
                         }),
                       ),
                     ),
-                CupertinoListTile(
-                  title: Text(s.deleteData,
-                      style: const TextStyle(color: CupertinoColors.systemRed)),
-                  onTap: () => showNailFreeInformation(
-                    context,
-                    s.deleteData,
-                    s.deleteDetail,
-                    confirmLabel: s.deleteData,
-                    confirm: () => _perform(() async {
-                      await widget.onDelete();
-                      if (context.mounted) Navigator.pop(context);
-                    }),
-                  ),
+                  ],
                 ),
+                if (_busy) const CupertinoActivityIndicator(),
               ],
             ),
-            if (_busy) const CupertinoActivityIndicator(),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

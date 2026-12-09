@@ -29,6 +29,7 @@
 | Paywall layout | 2026-12-07 | Grouped subscription actions and legal links into separate rows. Moved retry into the product-loading message and plan preview next to the personalized plan. | `lib/features/paywall/nailfree_paywall.dart` |
 | StoreKit test catalog | 2026-12-07 | Aligned the subscription-group localization field and test catalog metadata with the existing StoreKit fixture format. Added debug output for requested, returned and accepted products, and for native channel errors. | `ios/Runner/Products.storekit`, `lib/features/paywall/nailfree_paywall.dart` |
 | Paywall pricing and presentation | 2026-12-08 | Set local StoreKit prices to USD 2.99 monthly and 14.99 annually. Added localized plan cards, a separate purchase action, and a quieter billing disclosure. | `ios/Runner/Products.storekit`, `lib/features/paywall/nailfree_paywall.dart` |
+| Interface refresh | 2026-12-09 | Added bottom navigation and a seven-question default quiz. Refined premium pricing, progress cards, the hand map, finger tracking, and grouped settings. Kept the research cards in the tools area. | `lib/features/journey/`, `lib/features/onboarding/`, `lib/features/paywall/`, `lib/app/nailfree_settings.dart` |
 
 ## 4. Native iOS Changes (AlarmKit / StoreKit 2 / Info.plist)
 - `ios/Runner/AlarmKitBridge.swift` — `com.app.alarmkit/methods` & `events` with `#if canImport(AlarmKit)` (`@available(iOS 26.0, *)`) and `UNUserNotificationCenter` fallback (including weekday repeats & countdowns).

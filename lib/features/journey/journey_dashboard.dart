@@ -98,8 +98,15 @@ class _JourneyDashboardState extends ConsumerState<JourneyDashboard>
     }
   }
 
+  final _tabScroll = {
+    for (final tab in _Tab.values) tab: ScrollController(),
+  };
+
   @override
   void dispose() {
+    for (final controller in _tabScroll.values) {
+      controller.dispose();
+    }
     _dateTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -208,100 +215,122 @@ class _JourneyDashboardState extends ConsumerState<JourneyDashboard>
           ),
         ),
       ),
-      child: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: StreamBuilder<List<HabitEvent>>(
-              stream: _records,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return CupertinoButton(
-                    onPressed: () => setState(() {
-                      _records = _database.watchHabitEvents();
-                    }),
-                    child: Text(l10n.journeyRetry),
-                  );
-                }
+      child: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              bottom: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 720),
+                  child: StreamBuilder<List<HabitEvent>>(
+                    stream: _records,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        return CupertinoButton(
+                          onPressed: () => setState(() {
+                            _records = _database.watchHabitEvents();
+                          }),
+                          child: Text(l10n.journeyRetry),
+                        );
+                      }
 
-                final progress = snapshot.hasData
-                    ? HabitProgress(snapshot.requireData, DateTime.now())
-                    : null;
-                return CupertinoScrollbar(
-                  child: ListView(
-                    key: PageStorageKey(_tab),
-                    padding: const EdgeInsets.fromLTRB(19, 16, 19, 38),
-                    children: [
-                      CupertinoSlidingSegmentedControl<_Tab>(
-                        groupValue: _tab,
-                        children: {
-                          _Tab.today: _tabLabel(l10n.journeyDashboard),
-                          _Tab.progress: _tabLabel(l10n.journeyProgress),
-                          _Tab.toolkit: _tabLabel(l10n.journeyTools),
-                        },
-                        onValueChanged: (value) => setState(() {
-                          _tab = value ?? _tab;
-                        }),
-                      ),
-                      const SizedBox(height: 17),
-                      _SosButton(onPressed: () => _openSos(profile)),
-                      const SizedBox(height: 20),
-                      if (progress == null)
-                        const Center(child: CupertinoActivityIndicator())
-                      else
-                        ...switch (_tab) {
-                          _Tab.today => _today(l10n, profile, progress),
-                          _Tab.progress => [
-                              JourneyProgressSections(progress: progress),
-                              if (canShareMilestone(progress))
-                                CupertinoButton(
-                                  onPressed: () async {
-                                    final shared = await showMilestoneShare(
-                                      context,
-                                      progress,
-                                    );
-                                    if (shared && mounted) {
-                                      widget.onEvent?.call('milestone_shared');
-                                    }
-                                  },
-                                  child: Text(l10n.milestoneShare),
-                                ),
-                            ],
-                          _Tab.toolkit => [
-                              JourneyToolkitSections(
-                                database: _database,
-                                preferences: _preferences,
-                                programGoal:
-                                    _preferences.getString(journeyGoalKey) ??
-                                        NailFreeQuiz.load(_preferences)
-                                            .answers['goal']
-                                            ?.firstOrNull ??
-                                        'urges',
-                                initialFingers: NailFreeQuiz.load(_preferences)
-                                        .answers['fingers'] ??
-                                    const [],
-                                progress: progress,
-                                onPhotos: widget.onPhotos,
-                                onAttachPhoto: widget.onAttachPhoto,
-                                onGoalSaved: () => setState(() {}),
+                      final progress = snapshot.hasData
+                          ? HabitProgress(snapshot.requireData, DateTime.now())
+                          : null;
+                      return IndexedStack(
+                        index: _tab.index,
+                        children: [
+                          for (final tab in _Tab.values)
+                            CupertinoScrollbar(
+                              controller: _tabScroll[tab],
+                              child: ListView(
+                                controller: _tabScroll[tab],
+                                key: PageStorageKey(tab),
+                                primary: false,
+                                padding:
+                                    const EdgeInsets.fromLTRB(19, 16, 19, 26),
+                                children: [
+                                  _SosButton(
+                                      onPressed: () => _openSos(profile)),
+                                  const SizedBox(height: 20),
+                                  if (progress == null)
+                                    const Center(
+                                        child: CupertinoActivityIndicator())
+                                  else
+                                    ...switch (tab) {
+                                      _Tab.today =>
+                                        _today(l10n, profile, progress),
+                                      _Tab.progress => [
+                                          JourneyProgressSections(
+                                              progress: progress),
+                                          if (canShareMilestone(progress))
+                                            CupertinoButton(
+                                              onPressed: () async {
+                                                final shared =
+                                                    await showMilestoneShare(
+                                                  context,
+                                                  progress,
+                                                );
+                                                if (shared && mounted) {
+                                                  widget.onEvent?.call(
+                                                      'milestone_shared');
+                                                }
+                                              },
+                                              child: Text(l10n.milestoneShare),
+                                            ),
+                                        ],
+                                      _Tab.toolkit => [
+                                          JourneyToolkitSections(
+                                            database: _database,
+                                            preferences: _preferences,
+                                            programGoal: _preferences.getString(
+                                                    journeyGoalKey) ??
+                                                NailFreeQuiz.load(_preferences)
+                                                    .answers['goal']
+                                                    ?.firstOrNull ??
+                                                'urges',
+                                            initialFingers:
+                                                NailFreeQuiz.load(_preferences)
+                                                        .answers['fingers'] ??
+                                                    const [],
+                                            progress: progress,
+                                            onPhotos: widget.onPhotos,
+                                            onAttachPhoto: widget.onAttachPhoto,
+                                            onGoalSaved: () => setState(() {}),
+                                          ),
+                                        ],
+                                    },
+                                ],
                               ),
-                            ],
-                        },
-                    ],
+                            ),
+                        ],
+                      );
+                    },
                   ),
-                );
-              },
+                ),
+              ),
             ),
           ),
-        ),
+          CupertinoTabBar(
+            currentIndex: _tab.index,
+            onTap: (index) => setState(() => _tab = _Tab.values[index]),
+            items: [
+              BottomNavigationBarItem(
+                  icon: const Icon(CupertinoIcons.today),
+                  label: l10n.journeyDashboard),
+              BottomNavigationBarItem(
+                  icon: const Icon(CupertinoIcons.chart_bar),
+                  label: l10n.journeyProgress),
+              BottomNavigationBarItem(
+                  icon: const Icon(CupertinoIcons.square_grid_2x2),
+                  label: l10n.journeyTools),
+            ],
+          ),
+        ],
       ),
     );
   }
-
-  Widget _tabLabel(String label) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 3),
-        child: Text(label, textAlign: TextAlign.center),
-      );
 
   List<Widget> _today(
     AppLocalizations l10n,

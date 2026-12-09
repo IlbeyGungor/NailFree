@@ -267,6 +267,11 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
             .where((product) => product.id == _selectedProductId)
             .firstOrNull ??
         _products.firstOrNull;
+    String priceLabel(StoreProductInfo product) => switch (product.periodUnit) {
+          'month' => l10n.paywallMonthly(product.displayPrice),
+          'year' => l10n.paywallYearly(product.displayPrice),
+          _ => l10n.paywallLifetime(product.displayPrice),
+        };
     final surface =
         CupertinoDynamicColor.resolve(AppTheme.glassSurface, context);
     final border = CupertinoDynamicColor.resolve(AppTheme.glassBorder, context);
@@ -308,33 +313,6 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                       : l10n.paywallBenefits,
                   style: TextStyle(color: secondary, fontSize: 16, height: 1.4),
                 ),
-                if (widget.planPreview != null || widget.onPreview != null) ...[
-                  const SizedBox(height: 20),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: surface,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (widget.planPreview case final preview?) preview,
-                          if (widget.onPreview case final onPreview?)
-                            Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: CupertinoButton(
-                                padding: EdgeInsets.zero,
-                                onPressed: onPreview,
-                                child: Text(l10n.previewPlan),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
                 const SizedBox(height: 22),
                 for (final product in _products)
                   Padding(
@@ -392,14 +370,7 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                                     ),
                                     const SizedBox(height: 3),
                                     Text(
-                                      switch (product.periodUnit) {
-                                        'month' => l10n.paywallMonthly(
-                                            product.displayPrice),
-                                        'year' => l10n.paywallYearly(
-                                            product.displayPrice),
-                                        _ => l10n.paywallLifetime(
-                                            product.displayPrice),
-                                      },
+                                      priceLabel(product),
                                       style: TextStyle(
                                           color: secondary, fontSize: 14),
                                     ),
@@ -418,10 +389,21 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                     borderRadius: BorderRadius.circular(16),
                     onPressed:
                         _busy || _checking ? null : () => _purchase(selected),
-                    child: Text(
-                      l10n.paywallContinue,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.paywallContinue,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          priceLabel(selected),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -462,6 +444,33 @@ class _NailFreeAccessGateState extends State<NailFreeAccessGate>
                       ),
                     ),
                   ),
+                if (widget.planPreview != null || widget.onPreview != null) ...[
+                  const SizedBox(height: 20),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: surface,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (widget.planPreview case final preview?) preview,
+                          if (widget.onPreview case final onPreview?)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: CupertinoButton(
+                                padding: EdgeInsets.zero,
+                                onPressed: onPreview,
+                                child: Text(l10n.previewPlan),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 24),
                 if (_hasStore) ...[
                   CupertinoListSection.insetGrouped(

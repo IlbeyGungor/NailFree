@@ -50,28 +50,49 @@ class JourneyProgressSections extends StatelessWidget {
                 final singleColumn =
                     constraints.maxWidth < 320 || textScale > 1.25;
 
-                return Wrap(
-                  spacing: 9,
-                  runSpacing: 9,
+                Widget card((String, String) metric) {
+                  final (label, value) = metric;
+                  return JourneyCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(value,
+                            style: journeyTitleStyle(context, size: 23)),
+                        const SizedBox(height: 4),
+                        Text(label, style: journeyBodyStyle(context, size: 14)),
+                      ],
+                    ),
+                  );
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (label, value) in metrics)
-                      SizedBox(
-                        width: singleColumn
-                            ? constraints.maxWidth
-                            : (constraints.maxWidth - 9) / 2,
-                        child: JourneyCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(value,
-                                  style: journeyTitleStyle(context, size: 23)),
-                              const SizedBox(height: 4),
-                              Text(label,
-                                  style: journeyBodyStyle(context, size: 14)),
-                            ],
+                    if (singleColumn)
+                      for (final metric in metrics)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 9),
+                          child: card(metric),
+                        )
+                    else ...[
+                      for (var index = 0;
+                          index + 1 < metrics.length;
+                          index += 2)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 9),
+                          child: IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(child: card(metrics[index])),
+                                const SizedBox(width: 9),
+                                Expanded(child: card(metrics[index + 1])),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
+                      card(metrics.last),
+                    ],
                   ],
                 );
               },

@@ -375,5 +375,10 @@
   "paywallMonthlyPlan": "Mensuel",
   "paywallYearlyPlan": "Annuel",
   "paywallLifetimePlan": "À vie",
-  "paywallContinue": "Continuer avec la formule choisie"
+  "paywallContinue": "Continuer avec la formule choisie",
+  "journeyTrackFinger": "Suivre ce doigt",
+  "journeyLearnMore": "En savoir plus sur le rongement des ongles",
+  "settingsPreferences": "Préférences",
+  "settingsSubscription": "Abonnement",
+  "settingsSupport": "Confidentialité et assistance"
 }

@@ -1,10 +1,26 @@
 import 'package:drift/native.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_ios_starter/core/database/app_database.dart';
+import 'package:flutter_ios_starter/core/preferences/preferences_service.dart';
+import 'package:flutter_ios_starter/app/nailfree_settings.dart';
+import 'package:flutter_ios_starter/app/theme.dart';
+import 'package:flutter_ios_starter/features/journey/journey_progress.dart';
+import 'package:flutter_ios_starter/features/journey/journey_dashboard.dart';
 import 'package:flutter_ios_starter/features/journey/journey_log.dart';
 import 'package:flutter_ios_starter/features/journey/journey_sos.dart';
 import 'package:flutter_ios_starter/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+class _DashboardDatabase extends AppDatabase {
+  _DashboardDatabase(this.events) : super(NativeDatabase.memory());
+
+  final List<HabitEvent> events;
+
+  @override
+  Stream<List<HabitEvent>> watchHabitEvents() => Stream.value(events);
+}
 
 void main() {
   DateTime day(int number) => DateTime(2026, 11, number, 13);
@@ -140,5 +156,106 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Open SOS'), findsOneWidget);
     expect(events, isEmpty);
+  });
+  testWidgets('bottom tabs retain the selected finger and show its own note',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final database = _DashboardDatabase([
+      for (final (id, side, note) in [
+        (1, 'left', 'Left sample note'),
+        (2, 'right', 'Right sample note'),
+      ])
+        HabitEvent(
+          id: id,
+          kind: HabitEventKind.fingerNote.name,
+          localDay: habitDayKey(day(1)),
+          occurredAt: day(1),
+          finger: '${side}_thumb',
+          detail: note,
+        ),
+    ]);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [appDatabaseProvider.overrideWithValue(database)],
+      child: CupertinoApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: JourneyDashboard(
+          preferences: prefs,
+          onPhotos: () {},
+          onSettings: () {},
+        ),
+      ),
+    ));
+    await tester.pump();
+    await tester.pumpAndSettle();
+    final bar = find.byType(CupertinoTabBar);
+    Finder tab(String label) =>
+        find.descendant(of: bar, matching: find.text(label));
+    expect(tab('Today'), findsOneWidget);
+    expect(tab('Progress'), findsOneWidget);
+    await tester.tap(tab('Tools'));
+    await tester.pumpAndSettle();
+    for (final (side, note) in [
+      ('left', 'Left sample note'),
+      ('right', 'Right sample note'),
+    ]) {
+      final selector = find.byKey(ValueKey('finger-${side}_thumb'));
+      await tester.scrollUntilVisible(selector, 180);
+      await tester.pumpAndSettle();
+      await tester.tap(selector);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text(note), 100);
+      expect(find.text(note), findsOneWidget);
+    }
+    await tester.tap(tab('Progress'));
+    await tester.pumpAndSettle();
+    await tester.tap(tab('Tools'));
+    await tester.pumpAndSettle();
+    expect(find.text('Right sample note').hitTestable(), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+  testWidgets('settings and progress fit a narrow screen at large text',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    for (final locale in AppLocalizations.supportedLocales) {
+      for (final brightness in Brightness.values) {
+        for (final screen in [
+          NailFreeSettings(
+            onDelete: () async {},
+            exportRecords: () async => <Object>[],
+          ),
+          CupertinoPageScaffold(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: JourneyProgressSections(
+                progress: HabitProgress([], day(1)),
+              ),
+            ),
+          ),
+        ]) {
+          await tester.pumpWidget(ProviderScope(
+            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            child: CupertinoApp(
+              locale: locale,
+              theme: AppTheme.cupertinoTheme(brightness),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(1.5)),
+                child: child!,
+              ),
+              home: screen,
+            ),
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
+      }
+    }
   });
 }

@@ -375,5 +375,10 @@
   "paywallMonthlyPlan": "Aylık",
   "paywallYearlyPlan": "Yıllık",
   "paywallLifetimePlan": "Ömür boyu",
-  "paywallContinue": "Seçili planla devam et"
+  "paywallContinue": "Seçili planla devam et",
+  "journeyTrackFinger": "Bu parmağı takip et",
+  "journeyLearnMore": "Tırnak yeme hakkında bilgi edin",
+  "settingsPreferences": "Tercihler",
+  "settingsSubscription": "Abonelik",
+  "settingsSupport": "Gizlilik ve destek"
 }

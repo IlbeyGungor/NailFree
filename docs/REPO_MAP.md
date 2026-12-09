@@ -2,7 +2,7 @@
 
 > Auto-generated via `python3 scripts/gen_repo_map.py` (0 LLM tokens). Read this before scanning raw files.
 
-- **L10n & Content:** 376 ARB keys (`en/de/es/fr/tr`), 0 content packs (``)
+- **L10n & Content:** 381 ARB keys (`en/de/es/fr/tr`), 0 content packs (``)
 
 ## `lib/` Modules
 - `lib/app/local_events.dart` — types: LocalEvents
